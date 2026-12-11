@@ -3,9 +3,9 @@
 Administratiepagina van Bed & Wellness Flevoland met twee tabbladen:
 
 - **Boekingen BWF 2026** — boekingen per suite (PSA, PSM, PSMD) met omzet, wat er op locatie is afgerekend en de vergoeding voor Michel. Plus facturen en uitbetalingen, een openstaand saldo en per maand een vinkje "maand betaald". Een boeking kun je inlezen door de pdf of tekst van een incheckformulier erin te slepen.
-- **Rittenregistratie MBThere B.V.** — taxidiensten uit de Cabman-dienstenrapportage: dienstnummer, chauffeur, kenteken, begin en einde dienst, aantal ritten, totaalbedrag, contant, op rekening, pin, diensttijd, start- en eind-km, dashboard-km, totale, beladen en onbeladen kilometers. Een nieuwe rapportage sleep je erin als excel, csv of pdf.
+- **Rittenregistratie MBThere B.V.** — taxidiensten uit de Cabman-dienstenrapportage: dienstnummer, chauffeur, kenteken, begin en einde dienst, aantal ritten, totaalbedrag, contant, op rekening, pin, diensttijd, start- en eind-km, dashboard-km, totale, beladen en onbeladen kilometers. Een nieuwe rapportage sleep je erin als excel, csv of pdf. Daarnaast: filteren op maand, kwartaal, jaar of eigen periode; uitsplitsing naar contant, pin, op rekening en Uber/Bolt; uitdraaien als Excel, PDF en CSV; een overzicht voor de BTW-aangifte per kwartaal; Uber- en Bolt-ritten inlezen (csv/excel); rit-pdf's inlezen zonder persoonsgegevens; en een prijscalculator voor ritten.
 
-Beide tabbladen kun je per maand of over het hele jaar als CSV downloaden.
+Het tabblad Boekingen BWF kun je per maand of over het hele jaar als CSV downloaden.
 
 ## 1. Supabase klaarzetten
 
@@ -21,12 +21,12 @@ Werk je in een **nieuw** Supabase-project? Zoek dan in `administratie-michel.htm
 
 ## 2. Op GitHub zetten
 
-De repository is `BWFcheckin/administratie-mbthere` (public — nodig voor GitHub Pages).
+De repository is `BWFcheckin/administratieMBThereBV-` (public — nodig voor GitHub Pages).
 
 1. Upload `index.html`, `supabase-setup.sql` en dit README-bestand naar de repository.
 2. Ga naar **Settings → Pages** en kies bij Source: **Deploy from a branch**, branch `main`, map `/ (root)`. Opslaan.
 3. Na een paar minuten staat de pagina online op:
-   `https://bwfcheckin.github.io/administratie-mbthere/`
+   `https://bwfcheckin.github.io/administratieMBThereBV-/`
 
 Let op de kleine letters in de link: GitHub Pages maakt onderscheid tussen grote en kleine letters.
 

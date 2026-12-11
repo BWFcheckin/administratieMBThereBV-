@@ -342,6 +342,71 @@
   .linkline button { font: inherit; font-size: .88rem; background: none; border: none; color: var(--ink-3); cursor: pointer; text-decoration: underline; padding: 0; }
   .linkline button:hover { color: var(--accent); }
   code.sql { display: block; white-space: pre; overflow-x: auto; font-family: "IBM Plex Mono", monospace; font-size: .78rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 12px; color: var(--ink-2); margin-top: 10px; }
+
+  /* ---------- rittenregistratie: perioden, uitdraaien, ritten, aangifte, calculator ---------- */
+  .subnav { margin: 0 0 14px; }
+  .subnav .tabs, .subnav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .subnav button {
+    font: inherit; font-weight: 600; cursor: pointer; color: var(--ink-3);
+    background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px;
+  }
+  .subnav button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent-soft); border-color: var(--accent); }
+  .perbar { margin: 0 0 14px; padding: 12px 14px; }
+  .permodes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .permodes button, .chips button {
+    font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; color: var(--ink-3);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px;
+  }
+  .permodes button[aria-pressed="true"], .chips button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent-soft); border-color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .chips .n { font-weight: 400; color: var(--ink-3); margin-left: 4px; }
+  .perrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .perlabel { font-weight: 600; min-width: 11em; text-align: center; }
+  .pereigen { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pereigen label, label.inl { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; color: var(--ink-2); }
+  .iconbtn { font: inherit; font-size: 1.2rem; line-height: 1; width: 36px; height: 36px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; color: var(--ink-2); }
+  .iconbtn:hover { border-color: var(--accent); color: var(--accent); }
+  .paytiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+  .paytile {
+    font: inherit; text-align: left; cursor: pointer; display: grid; gap: 3px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; color: var(--ink);
+  }
+  .paytile .l { font-size: .73rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  .paytile .v { font-size: 1.35rem; font-weight: 500; }
+  .paytile .s { font-size: .8rem; color: var(--ink-3); }
+  .paytile[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .exportbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; margin: 16px 0; }
+  .exinfo { flex: 1 1 240px; display: grid; gap: 2px; font-size: .9rem; color: var(--ink-2); }
+  .exinfo strong { color: var(--ink); }
+  .exbtns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .twocol { grid-template-columns: 1fr; } }
+  .calcgrid { grid-template-columns: 1.3fr 1fr; }
+  @media (max-width: 860px) { .calcgrid { grid-template-columns: 1fr; } }
+  .mini-t { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .mini-t td { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .ta-r { text-align: right; }
+  .calctotal { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 4px; padding: 12px 14px; background: var(--accent-soft); border-radius: 8px; }
+  .calctotal .l { font-weight: 600; color: var(--accent-ink); }
+  .calctotal .v { font-size: 1.6rem; font-weight: 600; color: var(--accent-ink); }
+  .vastrij { display: grid; grid-template-columns: 1fr 120px auto; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .infogrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 18px; }
+  .infogrid .k { display: block; font-size: .73rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  .infogrid .v { display: block; font-size: 1.1rem; }
+  .impbox h3 { margin: 0 0 6px; font-size: 1rem; }
+  .impbox { padding: 16px 18px; }
+  .impcard { padding: 18px; margin: 14px 0; border-color: var(--accent); }
+  .mapgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+  .privacy { background: var(--ochre-soft); color: var(--ink); border-radius: 8px; padding: 10px 14px; font-size: .88rem; margin: 10px 0; }
+  .maplink { font-size: .86rem; color: var(--accent); }
+  .chk { display: flex; align-items: center; gap: 8px; font-size: .92rem; color: var(--ink-2); margin-top: 8px; }
+  .warn { color: var(--danger); }
+  tr.subrow > td { background: var(--surface-2); padding: 0; }
+  .subin { padding: 10px 16px 14px; }
+  @media print { .subnav, .perbar, .exportbar, .tabs, .acts { display: none !important; } }
+  .monthlink { white-space: nowrap; }
+  .impcard td, .impcard th, .mini-t td { padding-right: 14px; }
+  .mini-t td:last-child { padding-right: 0; }
 </style>
 </head>
 <body>
@@ -646,6 +711,8 @@
     "dashStart", "dashEind", "totaalKm", "beladen", "onbeladen"];
 
   function toRow(e) {
+    var ext = toRowExt(e);
+    if (ext) return ext;
     if (e.soort === "dienst") {
       var extra = {};
       DIENST_VELDEN.forEach(function (k) { if (e[k] !== "" && e[k] !== null && e[k] !== undefined) extra[k] = e[k]; });
@@ -674,6 +741,8 @@
     };
   }
   function fromRow(r) {
+    var ext = fromRowExt(r);
+    if (ext) return ext;
     if (r.soort === "dienst") {
       var e = { id: r.id, soort: "dienst", date: r.datum, dienstnr: r.boeking_nr || "", note: r.opmerking || "" };
       var extra = r.data || {};
@@ -714,7 +783,7 @@
 
   function pull(silent) {
     if (localMode || !configured) { setSave("local"); return Promise.resolve(); }
-    return api(TABEL + "?select=*&medewerker=eq." + encodeURIComponent(NAAM) + "&order=datum.asc")
+    return haalAlles(TABEL + "?select=*&medewerker=eq." + encodeURIComponent(NAAM) + "&order=datum.asc,id.asc")
       .then(function (rows) {
         var fresh = (rows || []).map(fromRow);
         var changed = JSON.stringify(fresh) !== JSON.stringify(state.entries);
@@ -1282,6 +1351,8 @@
     state.entries = state.entries.concat(nieuw);
     var laatste = nieuw.map(function (e) { return monthKey(e.date); }).sort().pop();
     if (laatste) view.month = laatste;
+    var laatsteDatum = nieuw.map(function (e) { return e.date; }).sort().pop();
+    if (laatsteDatum) perFocus(laatsteDatum);
     cacheLocal();
     render();
     pushMany(nieuw);
@@ -1353,6 +1424,1596 @@
     });
   }
 
+  /* =====================================================================
+     RITTENREGISTRATIE — UITBREIDING
+     periodefilter, betaalwijzen, Uber/Bolt-ritten, aangifte, exports,
+     prijscalculator
+     ===================================================================== */
+
+  var BETAAL = [
+    { id: "contant", label: "Contant", veld: "contant" },
+    { id: "pin", label: "Pin", veld: "pin" },
+    { id: "rekening", label: "Op rekening", veld: "rekening" },
+    { id: "app", label: "Uber & Bolt (app)", veld: null }
+  ];
+  var BETAAL_LABEL = { alle: "Alle betaalwijzen", contant: "Contant", pin: "Pin", rekening: "Op rekening", app: "Uber & Bolt (app)" };
+  var BRON_LABEL = { cabman: "Cabman (detail)", uber: "Uber", bolt: "Bolt", overig: "Overig" };
+  var PER_MODES = [["maand", "Maand"], ["kwartaal", "Kwartaal"], ["jaar", "Jaar"], ["alles", "Alles"], ["eigen", "Eigen periode"]];
+  var TAXI_SUBS = [["diensten", "Diensten"], ["ritten", "Ritten & platforms"], ["aangifte", "Aangifte"], ["calc", "Prijscalculator"]];
+  var KWARTAAL_NAAM = { 1: "jan–mrt", 2: "apr–jun", 3: "jul–sep", 4: "okt–dec" };
+
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function isoDate(y, m, d) { return y + "-" + pad2(m) + "-" + pad2(d); }
+  function lastDay(y, m) { return new Date(y, m, 0).getDate(); }
+  function kwartaalVan(iso) { return Math.floor((Number(String(iso).slice(5, 7)) - 1) / 3) + 1; }
+  function pct(a, tot) { return tot > 0 ? Math.round(a / tot * 100) + "%" : "—"; }
+  function somVan(lijst, f) { var s = 0; lijst.forEach(function (x) { s += num(f(x)); }); return r2(s); }
+  function datumKort(iso) {
+    if (!iso) return "";
+    var d = new Date(iso + "T12:00:00");
+    return d.toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" });
+  }
+
+  view.taxiSub = "diensten";
+  view.per = { mode: "maand", anchor: todayISO().slice(0, 7) + "-01", van: "", tot: "" };
+  view.bw = "alle";
+  view.bronF = "alle";
+  view.openDienst = null;
+  view.ritMax = 150;
+  view.aang = { jaar: Number(todayISO().slice(0, 4)), q: kwartaalVan(todayISO()) };
+  var imp = null;
+
+  /* ---------- periode ---------- */
+
+  function perBereik(p) {
+    p = p || view.per;
+    var a = String(p.anchor || todayISO());
+    var y = Number(a.slice(0, 4)), m = Number(a.slice(5, 7));
+    if (p.mode === "maand") return { van: isoDate(y, m, 1), tot: isoDate(y, m, lastDay(y, m)) };
+    if (p.mode === "kwartaal") {
+      var q0 = Math.floor((m - 1) / 3) * 3 + 1;
+      return { van: isoDate(y, q0, 1), tot: isoDate(y, q0 + 2, lastDay(y, q0 + 2)) };
+    }
+    if (p.mode === "jaar") return { van: y + "-01-01", tot: y + "-12-31" };
+    if (p.mode === "eigen") return { van: p.van || "0000-01-01", tot: p.tot || "9999-12-31" };
+    return { van: "0000-01-01", tot: "9999-12-31" };
+  }
+  function perLabel(p) {
+    p = p || view.per;
+    var a = String(p.anchor || todayISO());
+    var y = a.slice(0, 4), m = Number(a.slice(5, 7));
+    if (p.mode === "maand") return monthLabel(a.slice(0, 7));
+    if (p.mode === "kwartaal") { var q = kwartaalVan(a); return "Q" + q + " " + y + " · " + KWARTAAL_NAAM[q]; }
+    if (p.mode === "jaar") return y;
+    if (p.mode === "eigen") {
+      if (!p.van && !p.tot) return "Kies een periode";
+      return (p.van ? datumKort(p.van) : "begin") + " – " + (p.tot ? datumKort(p.tot) : "heden");
+    }
+    return "Alle gegevens";
+  }
+  function perBestandsnaam(p) {
+    p = p || view.per;
+    var a = String(p.anchor || todayISO()), y = a.slice(0, 4);
+    if (p.mode === "maand") return a.slice(0, 7);
+    if (p.mode === "kwartaal") return y + "-Q" + kwartaalVan(a);
+    if (p.mode === "jaar") return y;
+    if (p.mode === "eigen") return (p.van || "begin") + "_tot_" + (p.tot || "heden");
+    return "totaal";
+  }
+  function perShift(delta) {
+    var p = view.per;
+    if (p.mode === "alles" || p.mode === "eigen") return;
+    var y = Number(p.anchor.slice(0, 4)), m = Number(p.anchor.slice(5, 7));
+    var stap = p.mode === "maand" ? 1 : (p.mode === "kwartaal" ? 3 : 12);
+    var d = new Date(y, m - 1 + delta * stap, 1);
+    p.anchor = isoDate(d.getFullYear(), d.getMonth() + 1, 1);
+  }
+  function inPer(iso, b) { b = b || perBereik(); return !!iso && iso >= b.van && iso <= b.tot; }
+  function perFocus(iso) {
+    var p = view.per;
+    if (!iso || p.mode === "alles" || p.mode === "eigen") return;
+    if (!inPer(iso)) p.anchor = iso.slice(0, 7) + "-01";
+  }
+  function perInit() {
+    var p = view.per;
+    if (p.mode === "alles" || p.mode === "eigen") return;
+    var alle = diensten().concat(rittenAlle());
+    if (!alle.length) return;
+    var b = perBereik();
+    if (alle.some(function (e) { return inPer(e.date, b); })) return;
+    var datums = alle.map(function (e) { return e.date; }).sort();
+    var kies = datums.filter(function (d) { return d <= todayISO(); }).pop() || datums[datums.length - 1];
+    p.anchor = kies.slice(0, 7) + "-01";
+  }
+
+  /* ---------- ritten (Uber, Bolt, rit-pdf's) ---------- */
+
+  function rittenAlle() {
+    return state.entries.filter(function (e) { return e.soort === "rit"; }).sort(function (a, b) {
+      var ka = a.date + " " + (a.tijd || ""), kb = b.date + " " + (b.tijd || "");
+      return ka === kb ? (a.id < b.id ? -1 : 1) : (ka < kb ? -1 : 1);
+    });
+  }
+  /* ritten uit Uber/Bolt/overig tellen zelf als omzet; Cabman-detail hoort bij een dienst */
+  function telMee(r) { return r.bron !== "cabman"; }
+  function bucketVanRit(r) {
+    var w = r.betaalwijze;
+    return (w === "contant" || w === "pin" || w === "rekening") ? w : "app";
+  }
+
+  /* ---------- koppeling ritten ↔ diensten ---------- */
+
+  function dienstSleutel(d) { return d.dienstnr ? "nr:" + d.dienstnr : "dt:" + d.date + " " + (d.tijd || ""); }
+  function tijdMs(datum, tijd, std) {
+    var t = Date.parse(datum + "T" + (tijd || std) + ":00");
+    return isNaN(t) ? null : t;
+  }
+  function dienstVenster(d) {
+    var s = tijdMs(d.date, d.tijd, "00:00");
+    var e = d.eindTijd ? tijdMs(d.eindDate || d.date, d.eindTijd, "23:59") : null;
+    if (e === null && s !== null && num(d.minuten)) e = s + num(d.minuten) * 60000;
+    if (e === null && s !== null) e = tijdMs(d.date, "23:59", "23:59");
+    if (s !== null && e !== null && e < s) e += 86400000;
+    return [s, e];
+  }
+  function koppelAanDienst(r, lijst) {
+    var t = tijdMs(r.date, r.tijd, "12:00");
+    if (t === null) return "";
+    for (var i = 0; i < lijst.length; i++) {
+      var w = dienstVenster(lijst[i]);
+      if (w[0] !== null && w[1] !== null && t >= w[0] - 60000 && t <= w[1] + 60000) return dienstSleutel(lijst[i]);
+    }
+    return "";
+  }
+  function ritMap() {
+    var m = {};
+    rittenAlle().forEach(function (r) {
+      if (!r.dienstKey) return;
+      (m[r.dienstKey] = m[r.dienstKey] || []).push(r);
+    });
+    return m;
+  }
+
+  /* ---------- selecties en totalen ---------- */
+
+  function dienstenPer(b) { return diensten().filter(function (e) { return inPer(e.date, b); }); }
+  function platformPer(b) { return rittenAlle().filter(function (r) { return telMee(r) && inPer(r.date, b); }); }
+  function bwWaarde(e, bw) {
+    bw = bw || view.bw;
+    if (bw === "alle") return num(e.bedrag);
+    if (bw === "app") return 0;
+    return num(e[bw]);
+  }
+  function dienstenFilter(lijst, bw) {
+    bw = bw || view.bw;
+    if (bw === "alle") return lijst;
+    return lijst.filter(function (e) { return bwWaarde(e, bw) > 0.004; });
+  }
+  function overzicht(b) {
+    var d = dienstenPer(b), pr = platformPer(b);
+    var o = {
+      b: b, diensten: d, platform: pr, dt: dienstTotalen(d),
+      bw: { contant: 0, pin: 0, rekening: 0, app: 0 },
+      nietVerdeeld: 0, bron: { uber: 0, bolt: 0, overig: 0 }, commissie: 0, fooi: 0
+    };
+    d.forEach(function (e) {
+      var c = num(e.contant), p = num(e.pin), r = num(e.rekening);
+      o.bw.contant += c; o.bw.pin += p; o.bw.rekening += r;
+      var rest = num(e.bedrag) - (c + p + r);
+      if (rest > 0.005) o.nietVerdeeld += rest;
+    });
+    pr.forEach(function (r) {
+      o.bw[bucketVanRit(r)] += num(r.bedrag);
+      o.bron[r.bron === "uber" || r.bron === "bolt" ? r.bron : "overig"] += num(r.bedrag);
+      o.commissie += num(r.commissie);
+      o.fooi += num(r.fooi);
+    });
+    ["contant", "pin", "rekening", "app"].forEach(function (k) { o.bw[k] = r2(o.bw[k]); });
+    o.nietVerdeeld = r2(o.nietVerdeeld);
+    ["uber", "bolt", "overig"].forEach(function (k) { o.bron[k] = r2(o.bron[k]); });
+    o.commissie = r2(o.commissie); o.fooi = r2(o.fooi);
+    o.cabman = r2(o.dt.bedrag);
+    o.platformTotaal = r2(o.bron.uber + o.bron.bolt + o.bron.overig);
+    o.totaal = r2(o.cabman + o.platformTotaal);
+    return o;
+  }
+  function perMaandRijen(o) {
+    var m = {};
+    function rij(mk) {
+      return m[mk] = m[mk] || { mk: mk, diensten: 0, ritten: 0, contant: 0, pin: 0, rekening: 0, app: 0, cabman: 0, platform: 0, km: 0, minuten: 0, platformRitten: 0 };
+    }
+    o.diensten.forEach(function (e) {
+      var x = rij(monthKey(e.date));
+      x.diensten++; x.ritten += num(e.ritten); x.contant += num(e.contant); x.pin += num(e.pin);
+      x.rekening += num(e.rekening); x.cabman += num(e.bedrag); x.km += num(e.totaalKm); x.minuten += num(e.minuten);
+    });
+    o.platform.forEach(function (r) {
+      var x = rij(monthKey(r.date));
+      x[bucketVanRit(r)] += num(r.bedrag); x.platform += num(r.bedrag); x.platformRitten++;
+    });
+    return Object.keys(m).sort().map(function (k) {
+      var x = m[k];
+      ["contant", "pin", "rekening", "app", "cabman", "platform", "km"].forEach(function (f) { x[f] = r2(x[f]); });
+      x.totaal = r2(x.cabman + x.platform);
+      return x;
+    });
+  }
+
+  /* ---------- tarieven (prijscalculator) ---------- */
+
+  var TARIEF_STANDAARD = {
+    instap: 4.5, perKm: 2.4, wachtPerMin: 0.6, minimum: 12,
+    nachtPct: 20, nachtVan: "22:00", nachtTot: "06:00", weekendPct: 0,
+    busVanaf: 5, busToeslag: 15, bagageGratis: 2, bagagePerStuk: 2.5,
+    retourKortingPct: 0, afronden: 0.5, btw: 9, vast: []
+  };
+  function tariefEntry() {
+    return state.entries.filter(function (e) { return e.soort === "instelling" && e.ref === "tarieven"; })[0] || null;
+  }
+  function tarieven() {
+    var e = tariefEntry(), t = {};
+    Object.keys(TARIEF_STANDAARD).forEach(function (k) { t[k] = TARIEF_STANDAARD[k]; });
+    if (e && e.waarden) Object.keys(e.waarden).forEach(function (k) { if (e.waarden[k] !== null && e.waarden[k] !== undefined) t[k] = e.waarden[k]; });
+    if (!Array.isArray(t.vast)) t.vast = [];
+    t.bevestigd = !!(e && e.waarden && e.waarden.bevestigd);
+    return t;
+  }
+  function ruweTarieven() {
+    var e = tariefEntry(), w = {};
+    if (e && e.waarden) Object.keys(e.waarden).forEach(function (k) { w[k] = e.waarden[k]; });
+    return w;
+  }
+  function bewaarTarieven(w, bevestig) {
+    if (bevestig !== false) w.bevestigd = true;
+    var e = tariefEntry();
+    if (e) { e.waarden = w; cacheLocal(); pushUpdate(e); }
+    else {
+      e = { id: uid(), soort: "instelling", ref: "tarieven", date: todayISO(), waarden: w, note: "" };
+      state.entries.push(e); cacheLocal(); pushNew(e);
+    }
+  }
+  function btwPercentage() {
+    var t = tarieven();
+    var p = num(t.btw);
+    return p >= 0 && p < 100 ? p : 9;
+  }
+
+  /* ---------- opslag van ritten en instellingen ---------- */
+
+  var RIT_DATA = ["bron", "tijd", "eindTijd", "betaalwijze", "commissie", "fooi", "latVan", "lonVan", "latNaar", "lonNaar", "dienstKey"];
+  function toRowExt(e) {
+    if (e.soort === "rit") {
+      var x = {};
+      RIT_DATA.forEach(function (k) { if (e[k] !== "" && e[k] !== null && e[k] !== undefined) x[k] = e[k]; });
+      return {
+        medewerker: NAAM, soort: "rit", datum: e.date, boeking_nr: e.ref || null,
+        bedrag: numOrNull(e.bedrag), km: numOrNull(e.km), opmerking: e.note || null, data: x
+      };
+    }
+    if (e.soort === "instelling") {
+      return { medewerker: NAAM, soort: "instelling", datum: e.date, boeking_nr: e.ref || null, opmerking: e.note || null, data: e.waarden || {} };
+    }
+    return null;
+  }
+  function fromRowExt(r) {
+    if (r.soort === "rit") {
+      var e = { id: r.id, soort: "rit", date: r.datum, ref: r.boeking_nr || "", bedrag: r.bedrag, km: r.km, note: r.opmerking || "" };
+      var x = r.data || {};
+      RIT_DATA.forEach(function (k) { e[k] = x[k] === undefined || x[k] === null ? "" : x[k]; });
+      ["commissie", "fooi", "latVan", "lonVan", "latNaar", "lonNaar"].forEach(function (k) { e[k] = e[k] === "" ? null : num(e[k]); });
+      return e;
+    }
+    if (r.soort === "instelling") {
+      return { id: r.id, soort: "instelling", date: r.datum, ref: r.boeking_nr || "", waarden: r.data || {}, note: r.opmerking || "" };
+    }
+    return null;
+  }
+  /* haalt alle regels op, ook als het er meer dan 1000 zijn */
+  function haalAlles(pad) {
+    var uit = [];
+    function pagina(offset) {
+      return api(pad + "&limit=1000&offset=" + offset).then(function (rows) {
+        rows = rows || [];
+        uit = uit.concat(rows);
+        return rows.length ? pagina(offset + rows.length) : uit;
+      });
+    }
+    return pagina(0);
+  }
+
+
+  /* ---------- schermen: gemeenschappelijke onderdelen ---------- */
+
+  function subnavHtml() {
+    var h = '<div class="tabs subnav" role="group" aria-label="Onderdeel">';
+    TAXI_SUBS.forEach(function (s) {
+      h += '<button type="button" data-act="taxisub" data-sub="' + s[0] + '" aria-pressed="' + (view.taxiSub === s[0] ? "true" : "false") + '">' + esc(s[1]) + "</button>";
+    });
+    return h + "</div>";
+  }
+
+  function perbarHtml() {
+    var p = view.per;
+    var nav = p.mode === "maand" || p.mode === "kwartaal" || p.mode === "jaar";
+    var h = '<div class="card perbar">';
+    h += '<div class="permodes" role="group" aria-label="Periode">';
+    PER_MODES.forEach(function (m) {
+      h += '<button type="button" data-act="per-mode" data-mode="' + m[0] + '" aria-pressed="' + (p.mode === m[0] ? "true" : "false") + '">' + esc(m[1]) + "</button>";
+    });
+    h += "</div>";
+    h += '<div class="perrow">';
+    if (nav) h += '<button type="button" class="iconbtn" data-act="per-prev" aria-label="Vorige periode">‹</button>';
+    h += '<h2 class="perlabel">' + esc(perLabel()) + "</h2>";
+    if (nav) h += '<button type="button" class="iconbtn" data-act="per-next" aria-label="Volgende periode">›</button>';
+    if (nav && !inPer(todayISO())) h += '<button type="button" class="btn ghost small" data-act="per-nu">Naar nu</button>';
+    if (p.mode === "eigen") {
+      h += '<div class="pereigen"><label>Van <input type="date" data-per="van" value="' + esc(p.van) + '"></label>';
+      h += '<label>Tot <input type="date" data-per="tot" value="' + esc(p.tot) + '"></label></div>';
+    }
+    h += "</div></div>";
+    return h;
+  }
+
+  function filterTekst() {
+    return view.bw === "alle" ? "" : " · " + BETAAL_LABEL[view.bw];
+  }
+
+  function exportBarHtml(wat, extra) {
+    var h = '<div class="card exportbar"><div class="exinfo"><strong>Uitdraai maken</strong>';
+    h += '<span class="mini">' + esc(perLabel() + filterTekst()) + (extra ? " · " + esc(extra) : "") + "</span></div>";
+    h += '<div class="exbtns">';
+    h += '<button type="button" class="btn small" data-act="export" data-fmt="xlsx" data-wat="' + wat + '">Excel</button>';
+    h += '<button type="button" class="btn small" data-act="export" data-fmt="pdf" data-wat="' + wat + '">PDF</button>';
+    h += '<button type="button" class="btn ghost small" data-act="export" data-fmt="csv" data-wat="' + wat + '">CSV</button>';
+    h += "</div></div>";
+    return h;
+  }
+
+  function tilesHtml(o) {
+    var h = '<div class="section-title"><h2>Hoe is er betaald</h2><span class="hint">klik om te filteren</span></div>';
+    h += '<div class="paytiles" role="group" aria-label="Filter op betaalwijze">';
+    function tile(id, label, bedrag, sub) {
+      return '<button type="button" class="paytile" data-act="bw" data-bw="' + id + '" aria-pressed="' + (view.bw === id ? "true" : "false") + '">' +
+        '<span class="l">' + esc(label) + '</span><span class="v num">' + money(bedrag) + '</span><span class="s">' + sub + "</span></button>";
+    }
+    h += tile("alle", "Alle betaalwijzen", o.totaal, "totale omzet");
+    h += tile("contant", "Contant", o.bw.contant, pct(o.bw.contant, o.totaal) + " van de omzet");
+    h += tile("pin", "Pin", o.bw.pin, pct(o.bw.pin, o.totaal) + " van de omzet");
+    h += tile("rekening", "Op rekening", o.bw.rekening, pct(o.bw.rekening, o.totaal) + " van de omzet");
+    h += tile("app", "Uber & Bolt (app)", o.bw.app, o.platform.length ? "Uber " + money(o.bron.uber) + " · Bolt " + money(o.bron.bolt) : "nog geen ritten ingelezen");
+    h += "</div>";
+    if (o.nietVerdeeld > 0.005) {
+      h += '<p class="mini" style="margin-top:10px;">Let op: ' + money(o.nietVerdeeld) + " van de diensten is niet verdeeld over contant, pin of rekening (de verdeling ontbreekt in Cabman).</p>";
+    }
+    return h;
+  }
+
+  function statsHtml(o, lijst, t, filterBedrag) {
+    var gefilterd = view.bw !== "alle";
+    var h = '<div class="stats">';
+    h += '<div class="card stat accent"><div class="label">Diensten</div><div class="value num">' + t.count + "</div>";
+    h += '<div class="sub">' + (gefilterd ? "van " + o.diensten.length + " · " : "") + t.ritten + (t.ritten === 1 ? " rit" : " ritten") + "</div></div>";
+    h += '<div class="card stat money"><div class="label">' + (gefilterd ? esc(BETAAL_LABEL[view.bw]) : "Omzet") + '</div><div class="value num">' + money(gefilterd ? filterBedrag : o.totaal) + "</div>";
+    h += '<div class="sub">' + (gefilterd ? "gefilterd op betaalwijze" : "Cabman " + money(o.cabman) + (o.platformTotaal ? " · Uber/Bolt " + money(o.platformTotaal) : "")) + "</div></div>";
+    h += '<div class="card stat"><div class="label">Totale kilometers</div><div class="value num">' + km(t.totaalKm) + '</div><div class="sub">beladen ' + km(t.beladen) + " · onbeladen " + km(t.onbeladen) + "</div></div>";
+    h += '<div class="card stat"><div class="label">Diensttijd</div><div class="value num">' + uren(t.minuten) + '</div><div class="sub">' + Math.round(num(t.minuten)) + " minuten</div></div>";
+    h += "</div>";
+    return h;
+  }
+
+  function maandTabelHtml(o, titel) {
+    var rijen = perMaandRijen(o);
+    if (rijen.length < 2 && view.per.mode === "maand") return "";
+    if (!rijen.length) return "";
+    var h = '<div class="yearly"><div class="section-title"><h2>' + esc(titel || "Per maand") + "</h2></div>";
+    h += '<div class="card tablewrap"><table><thead><tr><th>Maand</th><th class="ta-r">Diensten</th><th class="ta-r">Ritten</th><th class="ta-r">Contant</th><th class="ta-r">Pin</th><th class="ta-r">Op rekening</th><th class="ta-r">Uber & Bolt</th><th class="ta-r">Totaal</th><th class="ta-r">Km</th></tr></thead><tbody>';
+    var g = { diensten: 0, ritten: 0, contant: 0, pin: 0, rekening: 0, app: 0, totaal: 0, km: 0 };
+    rijen.forEach(function (x) {
+      Object.keys(g).forEach(function (k) { g[k] += x[k]; });
+      h += '<tr><td><button class="monthlink" data-act="goto-maand" data-month="' + x.mk + '">' + esc(monthLabel(x.mk)) + "</button></td>";
+      h += '<td class="ta-r num">' + x.diensten + '</td><td class="ta-r num">' + x.ritten + '</td><td class="ta-r num">' + money(x.contant) + '</td><td class="ta-r num">' + money(x.pin) + '</td><td class="ta-r num">' + money(x.rekening) + '</td><td class="ta-r num">' + money(x.app) + '</td><td class="ta-r num"><strong>' + money(x.totaal) + '</strong></td><td class="ta-r num">' + km(x.km) + "</td></tr>";
+    });
+    h += '</tbody><tfoot><tr><td>Totaal</td><td class="ta-r num">' + g.diensten + '</td><td class="ta-r num">' + g.ritten + '</td><td class="ta-r num">' + money(g.contant) + '</td><td class="ta-r num">' + money(g.pin) + '</td><td class="ta-r num">' + money(g.rekening) + '</td><td class="ta-r num">' + money(g.app) + '</td><td class="ta-r num">' + money(g.totaal) + '</td><td class="ta-r num">' + km(r2(g.km)) + "</td></tr></tfoot></table></div></div>";
+    return h;
+  }
+
+  /* ---------- scherm: diensten ---------- */
+
+  function dienstFormHtml(editing) {
+    var h = "";
+    h += '<form class="card entry" id="dienstform">';
+    h += '<div class="row4">';
+    h += '<div class="field"><label for="d-nr">Dienstnummer</label><input type="text" id="d-nr" value="' + esc(dienstDraft.dienstnr) + '"></div>';
+    h += '<div class="field"><label for="d-chauffeur">Chauffeur</label><input type="text" id="d-chauffeur" value="' + esc(dienstDraft.chauffeur) + '"></div>';
+    h += '<div class="field"><label for="d-kenteken">Kenteken</label><input type="text" id="d-kenteken" value="' + esc(dienstDraft.kenteken) + '"></div>';
+    h += '<div class="field"><label for="d-ritten">Aantal ritten</label><input type="number" step="1" inputmode="numeric" id="d-ritten" value="' + esc(dienstDraft.ritten) + '"></div>';
+    h += "</div>";
+    h += '<div class="row4">';
+    h += '<div class="field"><label for="d-date">Begin dienst datum</label><input type="date" id="d-date" value="' + esc(dienstDraft.date) + '" required></div>';
+    h += '<div class="field"><label for="d-tijd">Begin dienst tijd</label><input type="time" id="d-tijd" value="' + esc(dienstDraft.tijd) + '"></div>';
+    h += '<div class="field"><label for="d-einddate">Einde dienst datum</label><input type="date" id="d-einddate" value="' + esc(dienstDraft.eindDate) + '"></div>';
+    h += '<div class="field"><label for="d-eindtijd">Einde dienst tijd</label><input type="time" id="d-eindtijd" value="' + esc(dienstDraft.eindTijd) + '"></div>';
+    h += "</div>";
+    h += '<div class="row5">';
+    h += '<div class="field"><label for="d-bedrag">Totaal bedrag</label><input type="number" step="0.01" inputmode="decimal" id="d-bedrag" value="' + esc(dienstDraft.bedrag) + '"></div>';
+    h += '<div class="field"><label for="d-contant">Totaal contant</label><input type="number" step="0.01" inputmode="decimal" id="d-contant" value="' + esc(dienstDraft.contant) + '"></div>';
+    h += '<div class="field"><label for="d-rekening">Totaal op rekening</label><input type="number" step="0.01" inputmode="decimal" id="d-rekening" value="' + esc(dienstDraft.rekening) + '"></div>';
+    h += '<div class="field"><label for="d-pin">Totaal pin</label><input type="number" step="0.01" inputmode="decimal" id="d-pin" value="' + esc(dienstDraft.pin) + '"></div>';
+    h += '<div class="field"><label for="d-minuten">Diensttijd in minuten</label><input type="number" step="1" inputmode="numeric" id="d-minuten" value="' + esc(dienstDraft.minuten) + '"></div>';
+    h += "</div>";
+    h += '<div class="row5">';
+    h += '<div class="field"><label for="d-startkm">Start km</label><input type="number" step="0.01" inputmode="decimal" id="d-startkm" value="' + esc(dienstDraft.startKm) + '"></div>';
+    h += '<div class="field"><label for="d-eindkm">Einde km</label><input type="number" step="0.01" inputmode="decimal" id="d-eindkm" value="' + esc(dienstDraft.eindKm) + '"></div>';
+    h += '<div class="field"><label for="d-dashstart">Dashboard start km</label><input type="number" step="0.01" inputmode="decimal" id="d-dashstart" value="' + esc(dienstDraft.dashStart) + '"></div>';
+    h += '<div class="field"><label for="d-dasheind">Dashboard einde km</label><input type="number" step="0.01" inputmode="decimal" id="d-dasheind" value="' + esc(dienstDraft.dashEind) + '"></div>';
+    h += '<div class="field"><label for="d-totaalkm">Totale kilometers</label><input type="number" step="0.01" inputmode="decimal" id="d-totaalkm" value="' + esc(dienstDraft.totaalKm) + '"></div>';
+    h += "</div>";
+    h += '<div class="row3">';
+    h += '<div class="field"><label for="d-beladen">Beladen km</label><input type="number" step="0.01" inputmode="decimal" id="d-beladen" value="' + esc(dienstDraft.beladen) + '"></div>';
+    h += '<div class="field"><label for="d-onbeladen">Onbeladen km</label><input type="number" step="0.01" inputmode="decimal" id="d-onbeladen" value="' + esc(dienstDraft.onbeladen) + '"></div>';
+    h += '<div class="field"><label for="d-note">Opmerking <span class="opt">optioneel</span></label><input type="text" id="d-note" value="' + esc(dienstDraft.note) + '"></div>';
+    h += "</div>";
+    h += '<div class="formfoot"><div class="preview"><span class="u num">' + money(dienstDraft.bedrag) + '</span><span class="sep">·</span><span class="e num">' + esc(dienstDraft.totaalKm || 0) + ' km</span></div><div class="spacer"></div>';
+    if (editing) h += '<button type="button" class="btn ghost" data-act="cancel-dienst">Annuleren</button>';
+    h += '<button type="submit" class="btn">' + (editing ? "Wijziging opslaan" : "Dienst toevoegen") + "</button></div>";
+    h += "</form>";
+    return h;
+  }
+
+  function dienstenHtml() {
+    var b = perBereik();
+    var o = overzicht(b);
+    var lijst = dienstenFilter(o.diensten);
+    var t = dienstTotalen(lijst);
+    var filterBedrag = view.bw === "alle" ? t.bedrag : somVan(lijst, function (e) { return bwWaarde(e); });
+    if (view.bw !== "alle") t.bedrag = filterBedrag;
+    var koppel = ritMap();
+    var editing = view.editingDienst ? state.entries.filter(function (e) { return e.id === view.editingDienst; })[0] : null;
+    var html = "";
+
+    html += statsHtml(o, lijst, t, filterBedrag);
+    html += tilesHtml(o);
+    html += exportBarHtml("diensten");
+
+    /* inlezen uit Cabman */
+    html += '<details class="block"' + (!diensten().length ? " open" : "") + "><summary>Diensten inlezen uit Cabman</summary><div class=\"inner\">";
+    html += '<p class="mini">Download in Cabman de dienstenrapportage als excel of csv en sleep het bestand hierheen. De kolommen van Cabman worden op naam herkend, van Dienstnummer tot Onbeladen kilometers. Diensten die er al in staan worden overgeslagen.</p>';
+    html += '<div class="drop" id="ritzone" data-zone="diensten" style="margin-top:12px;">';
+    html += '<input type="file" id="r-file" accept=".xlsx,.xlsm,.xls,.csv,.pdf,application/pdf" multiple hidden>';
+    html += '<button type="button" class="btn ghost small" data-act="kies-ritbestand">Bestand kiezen</button>';
+    html += '<span class="mini">of sleep de dienstenrapportage hierheen</span>';
+    html += "</div>";
+    if (!diensten().length) {
+      html += '<div class="imp" style="margin-top:14px;"><button class="btn small" data-act="imp-diensten">329 diensten uit de rapportage 2026 overnemen</button><span class="mini">jaaroverzicht 01-01-2026 t/m 31-12-2026</span></div>';
+    }
+    html += "</div></details>";
+
+    /* handmatig toevoegen */
+    html += '<details class="block"' + (editing ? " open" : "") + "><summary>" + (editing ? "Dienst bewerken" : "Dienst handmatig toevoegen") + '</summary><div class="inner" style="padding:0;border:none;background:none;">';
+    html += dienstFormHtml(editing);
+    html += "</div></details>";
+
+    /* tabel */
+    html += '<div class="section-title"><h2>Diensten</h2><span class="hint">' + esc(perLabel() + filterTekst()) + "</span></div>";
+    html += '<div class="card tablewrap">';
+    if (view.bw === "app") {
+      html += '<div class="empty"><strong>Uber en Bolt hebben geen Cabman-diensten</strong>Die ritten staan onder het tabblad “Ritten & platforms”.</div>';
+    } else if (!lijst.length) {
+      html += '<div class="empty"><strong>Geen diensten in deze selectie</strong>Kies een andere periode of betaalwijze, sleep de dienstenrapportage uit Cabman hierheen of voeg een dienst handmatig toe.</div>';
+    } else {
+      var gf = view.bw !== "alle";
+      html += '<table><thead><tr><th>Datum</th><th>Dienst</th><th>Tijd</th><th class="ta-r">Ritten</th><th class="ta-r">Km</th><th class="ta-r">' + (gf ? esc(BETAAL_LABEL[view.bw]) : "Bedrag") + "</th><th></th></tr></thead><tbody>";
+      lijst.forEach(function (e) {
+        var d = dateOf(e);
+        var sl = dienstSleutel(e);
+        var det = koppel[sl] || [];
+        html += '<tr data-id="' + esc(e.id) + '">';
+        html += '<td class="date"><span class="dow">' + d.toLocaleDateString("nl-NL", { weekday: "short" }) + '</span><span class="num">' + d.toLocaleDateString("nl-NL", { day: "2-digit", month: "2-digit" }) + (view.per.mode === "jaar" || view.per.mode === "alles" || view.per.mode === "eigen" ? "-" + String(e.date).slice(2, 4) : "") + "</span></td>";
+        html += "<td>" + (e.dienstnr ? '<span class="num">' + esc(e.dienstnr) + "</span>" : '<span class="note">—</span>');
+        if (e.kenteken || e.chauffeur) html += '<span class="note">' + esc([e.kenteken, e.chauffeur].filter(Boolean).join(" · ")) + "</span>";
+        if (e.note) html += '<span class="note">' + esc(e.note) + "</span>";
+        if (det.length) html += '<button type="button" class="linkbtn" data-act="open-dienst" data-key="' + esc(sl) + '">' + det.length + (det.length === 1 ? " rit" : " ritten") + (view.openDienst === sl ? " verbergen" : " bekijken") + "</button>";
+        html += "</td>";
+        html += '<td class="num">' + esc(e.tijd || "—") + " – " + esc(e.eindTijd || "—");
+        html += '<span class="note num">' + uren(e.minuten) + "</span></td>";
+        html += '<td class="ta-r num">' + (num(e.ritten) || "—") + "</td>";
+        html += '<td class="ta-r num">' + km(e.totaalKm) + '<span class="note num">' + (num(e.beladen) ? "beladen " + km(e.beladen) : "") + "</span></td>";
+        if (gf) {
+          html += '<td class="ta-r num">' + money(bwWaarde(e)) + '<span class="note num">van ' + money(e.bedrag) + "</span></td>";
+        } else {
+          html += '<td class="ta-r num">' + (num(e.bedrag) ? money(e.bedrag) : "—");
+          var wijzen = [];
+          if (num(e.contant)) wijzen.push("cash " + money(e.contant));
+          if (num(e.pin)) wijzen.push("pin " + money(e.pin));
+          if (num(e.rekening)) wijzen.push("rek. " + money(e.rekening));
+          if (wijzen.length) html += '<span class="note num">' + esc(wijzen.join(" · ")) + "</span>";
+          html += "</td>";
+        }
+        html += '<td><div class="acts"><button class="linkbtn" data-act="edit-dienst" data-id="' + esc(e.id) + '">Bewerken</button><button class="linkbtn del" data-act="del" data-id="' + esc(e.id) + '">Verwijderen</button></div></td>';
+        html += "</tr>";
+        if (det.length && view.openDienst === sl) {
+          var som = somVan(det, function (r) { return r.bedrag; });
+          var verschil = r2(num(e.bedrag) - som);
+          html += '<tr class="subrow"><td colspan="7"><div class="subin">';
+          html += '<table class="mini-t"><thead><tr><th>Tijd</th><th>Betaald</th><th class="ta-r">Km</th><th class="ta-r">Bedrag</th><th>Plaats</th></tr></thead><tbody>';
+          det.forEach(function (r) {
+            html += "<tr><td class=\"num\">" + esc(r.tijd || "—") + (r.eindTijd ? " – " + esc(r.eindTijd) : "") + "</td><td>" + esc(BETAAL_LABEL[bucketVanRit(r)]) + '</td><td class="ta-r num">' + (num(r.km) ? km(r.km) : "—") + '</td><td class="ta-r num">' + (r.bedrag === null || r.bedrag === "" ? "—" : money(r.bedrag)) + "</td><td>" + kaartLink(r) + "</td></tr>";
+          });
+          html += "</tbody></table>";
+          html += '<p class="mini" style="margin-top:8px;">Som van de ritten ' + money(som) + " tegenover " + money(e.bedrag) + " in de dienst" + (Math.abs(verschil) < 0.01 ? ' — <strong style="color:var(--good)">klopt</strong>' : ' — verschil <strong style="color:var(--danger)">' + money(verschil) + "</strong>") + ".</p>";
+          html += "</div></td></tr>";
+        }
+      });
+      html += '</tbody><tfoot><tr><td colspan="2">Totaal ' + esc(perLabel()) + " · " + t.count + ' diensten</td><td class="num">' + uren(t.minuten) + '</td><td class="ta-r num">' + t.ritten + '</td><td class="ta-r num">' + km(t.totaalKm) + '</td><td class="ta-r num">' + money(t.bedrag) + "</td><td></td></tr></tfoot></table>";
+    }
+    html += "</div>";
+
+    html += maandTabelHtml(o, "Per maand");
+    return html;
+  }
+
+  function kaartLink(r) {
+    if (r.latVan === null || r.latVan === "" || r.latVan === undefined || r.lonVan === null || r.lonVan === "" || r.lonVan === undefined) return '<span class="note">—</span>';
+    var van = r.latVan + "," + r.lonVan;
+    var url = (r.latNaar !== null && r.latNaar !== "" && r.latNaar !== undefined && r.lonNaar !== null && r.lonNaar !== "" && r.lonNaar !== undefined)
+      ? "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(van) + "&destination=" + encodeURIComponent(r.latNaar + "," + r.lonNaar)
+      : "https://www.google.com/maps?q=" + encodeURIComponent(van);
+    return '<a class="maplink" href="' + esc(url) + '" target="_blank" rel="noopener">Bekijk op kaart</a>';
+  }
+
+  /* ---------- scherm: ritten en platforms ---------- */
+
+  function rittenGefilterd(b) {
+    return rittenAlle().filter(function (r) {
+      if (!inPer(r.date, b)) return false;
+      if (view.bronF !== "alle" && r.bron !== view.bronF) return false;
+      if (view.bw !== "alle" && bucketVanRit(r) !== view.bw) return false;
+      return true;
+    });
+  }
+
+  function importVoorbeeldHtml() {
+    if (!imp) return "";
+    var h = '<div class="card impcard"><div class="section-title" style="margin-top:0"><h2>Controleer wat er gevonden is</h2><span class="hint">' + esc(imp.bestand || "") + "</span></div>";
+    if (imp.type === "platform") {
+      h += '<div class="row3" style="margin-bottom:12px;"><div class="field"><label for="i-bron">Van welk platform?</label><select id="i-bron" data-imp="bron">';
+      [["uber", "Uber"], ["bolt", "Bolt"], ["overig", "Overig"]].forEach(function (o) { h += '<option value="' + o[0] + '"' + (imp.bron === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; });
+      h += "</select></div></div>";
+      h += '<p class="mini" style="margin-bottom:8px;">Koppel de kolommen van je bestand. Alleen deze velden worden bewaard — namen, adressen en telefoonnummers uit het bestand worden nooit ingelezen.</p>';
+      h += '<div class="mapgrid">';
+      IMP_VELDEN.forEach(function (f) {
+        h += '<div class="field"><label>' + esc(f.label) + '</label><select data-imp="map" data-veld="' + f.id + '"><option value="-1">— niet gebruiken —</option>';
+        imp.koppen.forEach(function (k, i) { h += '<option value="' + i + '"' + (imp.map[f.id] === i ? " selected" : "") + ">" + esc(k || "(kolom " + (i + 1) + ")") + "</option>"; });
+        h += "</select></div>";
+      });
+      h += "</div>";
+    } else {
+      h += '<div class="row3" style="margin-bottom:12px;"><div class="field"><label for="i-bron">Wat voor rit-pdf is dit?</label><select id="i-bron" data-imp="bron">';
+      [["cabman", "Cabman (detail van diensten)"], ["uber", "Uber"], ["bolt", "Bolt"], ["overig", "Overig"]].forEach(function (o) { h += '<option value="' + o[0] + '"' + (imp.bron === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; });
+      h += "</select></div></div>";
+      h += '<div class="privacy"><strong>Persoonsgegevens</strong> — uit de pdf is alleen gehaald: datum, tijden, bedrag, betaalwijze, kilometers, coördinaten en ritnummer. ';
+      var s = imp.scrub || {};
+      var delen = [];
+      if (s.email) delen.push(s.email + " e-mailadres" + (s.email === 1 ? "" : "sen"));
+      if (s.tel) delen.push(s.tel + " telefoonnummer" + (s.tel === 1 ? "" : "s"));
+      if (s.iban) delen.push(s.iban + " rekeningnummer" + (s.iban === 1 ? "" : "s"));
+      if (s.naam) delen.push(s.naam + " naam/namen");
+      if (s.adres) delen.push(s.adres + " adres" + (s.adres === 1 ? "" : "sen") + " (postcode)");
+      h += delen.length ? "Gevonden en niet bewaard: " + esc(delen.join(", ")) + "." : "Er zijn geen herkenbare persoonsgegevens aangetroffen.";
+      h += "</div>";
+    }
+    h += '<label class="chk" style="margin-top:12px;"><input type="checkbox" data-imp="rondaf"' + (imp.rondaf ? " checked" : "") + "> Coördinaten afronden op ongeveer 100 meter (voorkomt dat een exacte woonplek te herleiden is)</label>";
+    h += '<label class="chk"><input type="checkbox" data-imp="koppel"' + (imp.koppel ? " checked" : "") + "> Ritten automatisch koppelen aan de dienst waarin ze vallen</label>";
+
+    var nieuw = imp.rows.filter(function (r) { return !ritBestaatAl(r); });
+    h += '<p class="mini" style="margin:12px 0 8px;"><strong>' + imp.rows.length + "</strong> ritten gevonden" + (imp.rows.length - nieuw.length ? ", waarvan " + (imp.rows.length - nieuw.length) + " er al in staan" : "") + ".</p>";
+    if (imp.rows.length) {
+      h += '<div class="tablewrap"><table class="mini-t"><thead><tr><th>Datum</th><th>Tijd</th><th>Betaald</th><th class="ta-r">Km</th><th class="ta-r">Bedrag</th><th class="ta-r">Commissie</th><th>Coördinaten</th><th>Ritnr.</th></tr></thead><tbody>';
+      imp.rows.slice(0, 12).forEach(function (r) {
+        h += "<tr><td class=\"num\">" + esc(r.date) + '</td><td class="num">' + esc(r.tijd || "—") + "</td><td>" + esc(BETAAL_LABEL[bucketVanRit(r)]) + '</td><td class="ta-r num">' + (num(r.km) ? km(r.km) : "—") + '</td><td class="ta-r num">' + (r.bedrag === null ? "—" : money(r.bedrag)) + '</td><td class="ta-r num">' + (r.commissie ? money(r.commissie) : "—") + '</td><td class="num">' + (r.latVan !== null && r.latVan !== undefined ? esc(r.latVan + ", " + r.lonVan) : "—") + "</td><td>" + esc(r.ref || "—") + "</td></tr>";
+      });
+      h += "</tbody></table></div>";
+      if (imp.rows.length > 12) h += '<p class="mini" style="margin-top:6px;">En nog ' + (imp.rows.length - 12) + " ritten.</p>";
+      var zonderBedrag = imp.rows.filter(function (r) { return r.bedrag === null; }).length;
+      if (zonderBedrag) h += '<p class="mini" style="margin-top:6px;color:var(--danger);">' + zonderBedrag + " ritten zonder bedrag — controleer of het bedrag goed gekoppeld is.</p>";
+    } else {
+      h += '<p class="mini" style="color:var(--danger);">Er zijn geen ritten herkend. ' + (imp.type === "pdf" ? "Dit lukt niet bij een gescande pdf. Stuur me een voorbeeld, dan stem ik de lezer erop af." : "Controleer hierboven of de datum- en bedragkolom goed gekoppeld zijn.") + "</p>";
+    }
+    h += '<div class="formfoot" style="margin-top:14px;"><div class="spacer"></div><button type="button" class="btn ghost" data-act="imp-annuleer">Annuleren</button>';
+    h += '<button type="button" class="btn" data-act="imp-opslaan"' + (nieuw.length ? "" : " disabled") + ">" + nieuw.length + " ritten toevoegen</button></div>";
+    h += "</div>";
+    return h;
+  }
+
+  function rittenHtml() {
+    var b = perBereik();
+    var alleInPer = rittenAlle().filter(function (r) { return inPer(r.date, b); });
+    var lijst = rittenGefilterd(b);
+    var plat = alleInPer.filter(telMee);
+    var h = "";
+
+    var omzet = somVan(plat, function (r) { return r.bedrag; });
+    var comm = somVan(plat, function (r) { return r.commissie; });
+    var fooi = somVan(plat, function (r) { return r.fooi; });
+    h += '<div class="stats">';
+    h += '<div class="card stat accent"><div class="label">Ritten</div><div class="value num">' + alleInPer.length + '</div><div class="sub">' + plat.length + " via platforms · " + (alleInPer.length - plat.length) + " Cabman-detail</div></div>";
+    h += '<div class="card stat money"><div class="label">Omzet Uber & Bolt</div><div class="value num">' + money(omzet) + '</div><div class="sub">' + esc("Uber " + money(somVan(plat.filter(function (r) { return r.bron === "uber"; }), function (r) { return r.bedrag; })) + " · Bolt " + money(somVan(plat.filter(function (r) { return r.bron === "bolt"; }), function (r) { return r.bedrag; }))) + "</div></div>";
+    h += '<div class="card stat"><div class="label">Platformkosten</div><div class="value num">' + money(comm) + '</div><div class="sub">uitbetaling ' + money(omzet - comm + fooi) + (fooi ? " (incl. " + money(fooi) + " fooi)" : "") + "</div></div>";
+    var nietGek = alleInPer.filter(function (r) { return !r.dienstKey; }).length;
+    h += '<div class="card stat"><div class="label">Gekoppeld aan dienst</div><div class="value num">' + (alleInPer.length - nietGek) + '</div><div class="sub">' + nietGek + " nog niet gekoppeld</div></div>";
+    h += "</div>";
+
+    /* inlezen */
+    h += '<div class="section-title"><h2>Ritten inlezen</h2><span class="hint">alleen ritgegevens, geen persoonsgegevens</span></div>';
+    h += '<div class="twocol">';
+    h += '<div class="card impbox"><h3>Uber of Bolt (csv of excel)</h3><p class="mini">Download het ritten- of verdienstenoverzicht uit de Uber-, Bolt- of vlootportal en sleep het hierheen. Je kunt de kolommen zelf controleren voordat er iets wordt bewaard.</p>';
+    h += '<div class="drop" id="platzone" data-zone="platform"><input type="file" id="p-file" accept=".csv,.xlsx,.xls,.xlsm,.tsv,.txt" hidden>';
+    h += '<button type="button" class="btn ghost small" data-act="kies-platform">Bestand kiezen</button><span class="mini">of sleep hierheen</span></div></div>';
+    h += '<div class="card impbox"><h3>Rit-pdf\'s</h3><p class="mini">Pdf\'s met ritgegevens: tijden, bedrag, betaalwijze, kilometers en coördinaten. Namen, adressen, telefoonnummers en rekeningnummers worden eruit gehaald en niet bewaard. De pdf zelf wordt niet opgeslagen.</p>';
+    h += '<div class="drop" id="pdfzone" data-zone="pdf"><input type="file" id="q-file" accept=".pdf,application/pdf" multiple hidden>';
+    h += '<button type="button" class="btn ghost small" data-act="kies-ritpdf">Pdf kiezen</button><span class="mini">of sleep hierheen</span></div></div>';
+    h += "</div>";
+    h += importVoorbeeldHtml();
+
+    /* filters */
+    h += '<div class="section-title"><h2>Ritten</h2><span class="hint">' + esc(perLabel()) + "</span></div>";
+    h += '<div class="chips" role="group" aria-label="Bron">';
+    [["alle", "Alle bronnen"], ["uber", "Uber"], ["bolt", "Bolt"], ["overig", "Overig"], ["cabman", "Cabman-detail"]].forEach(function (c) {
+      var n = alleInPer.filter(function (r) { return c[0] === "alle" || r.bron === c[0]; }).length;
+      h += '<button type="button" data-act="bronf" data-bron="' + c[0] + '" aria-pressed="' + (view.bronF === c[0] ? "true" : "false") + '">' + esc(c[1]) + ' <span class="n">' + n + "</span></button>";
+    });
+    h += "</div>";
+    h += '<div class="chips" role="group" aria-label="Betaalwijze">';
+    ["alle", "contant", "pin", "rekening", "app"].forEach(function (id) {
+      h += '<button type="button" data-act="bw" data-bw="' + id + '" aria-pressed="' + (view.bw === id ? "true" : "false") + '">' + esc(BETAAL_LABEL[id]) + "</button>";
+    });
+    h += "</div>";
+
+    h += '<div class="card tablewrap">';
+    if (!lijst.length) {
+      h += '<div class="empty"><strong>Geen ritten in deze selectie</strong>Lees hierboven een Uber- of Bolt-overzicht of een rit-pdf in, of kies een andere periode.</div>';
+    } else {
+      h += "<table><thead><tr><th>Datum</th><th>Bron</th><th>Betaald</th><th class=\"ta-r\">Km</th><th class=\"ta-r\">Bedrag</th><th>Kaart</th><th>Dienst</th><th></th></tr></thead><tbody>";
+      var toon = lijst.slice(0, view.ritMax);
+      toon.forEach(function (r) {
+        var d = dateOf(r);
+        h += "<tr><td class=\"date\"><span class=\"dow\">" + d.toLocaleDateString("nl-NL", { weekday: "short" }) + '</span><span class="num">' + d.toLocaleDateString("nl-NL", { day: "2-digit", month: "2-digit", year: "2-digit" }) + '</span><span class="note num">' + esc(r.tijd || "") + (r.eindTijd ? " – " + esc(r.eindTijd) : "") + "</span></td>";
+        h += "<td>" + esc(BRON_LABEL[r.bron] || r.bron || "—") + (telMee(r) ? "" : '<span class="note">telt niet apart mee</span>') + "</td>";
+        h += "<td>" + esc(BETAAL_LABEL[bucketVanRit(r)]) + "</td>";
+        h += '<td class="ta-r num">' + (num(r.km) ? km(r.km) : "—") + "</td>";
+        h += '<td class="ta-r num">' + (r.bedrag === null || r.bedrag === "" ? "—" : money(r.bedrag)) + (num(r.commissie) ? '<span class="note num">commissie ' + money(r.commissie) + "</span>" : "") + "</td>";
+        h += "<td>" + kaartLink(r) + "</td>";
+        h += "<td>" + (r.dienstKey ? '<span class="num">' + esc(String(r.dienstKey).replace(/^nr:|^dt:/, "")) + "</span>" : '<span class="note">niet gekoppeld</span>') + "</td>";
+        h += '<td><div class="acts"><button class="linkbtn del" data-act="del" data-id="' + esc(r.id) + '">Verwijderen</button></div></td></tr>';
+      });
+      h += "</tbody></table>";
+      if (lijst.length > toon.length) h += '<div style="padding:12px 16px;"><button type="button" class="btn ghost small" data-act="rit-meer">Toon ' + Math.min(150, lijst.length - toon.length) + " meer (" + (lijst.length - toon.length) + " resterend)</button></div>";
+    }
+    h += "</div>";
+    h += '<div class="toolbar">';
+    if (nietGek) h += '<button type="button" class="btn ghost small" data-act="koppel-alles">Koppel ' + nietGek + " ritten aan diensten</button>";
+    h += "</div>";
+    h += exportBarHtml("ritten", lijst.length + " ritten");
+    return h;
+  }
+
+  /* ---------- scherm: aangifte ---------- */
+
+  function aangBereik(a) {
+    if (!a.q) return { van: a.jaar + "-01-01", tot: a.jaar + "-12-31" };
+    var q0 = (a.q - 1) * 3 + 1;
+    return { van: isoDate(a.jaar, q0, 1), tot: isoDate(a.jaar, q0 + 2, lastDay(a.jaar, q0 + 2)) };
+  }
+  function aangLabel(a) { return a.q ? "Q" + a.q + " " + a.jaar + " (" + KWARTAAL_NAAM[a.q] + ")" : "Heel " + a.jaar; }
+  function aangifteGegevens() {
+    var a = view.aang, b = aangBereik(a), o = overzicht(b), btw = btwPercentage();
+    function split(bedrag) {
+      var b9 = r2(bedrag * btw / (100 + btw));
+      return { incl: r2(bedrag), btw: b9, excl: r2(bedrag - b9) };
+    }
+    var g = { a: a, b: b, o: o, btwPct: btw, label: aangLabel(a), totaal: split(o.totaal), regels: [] };
+    [["Cabman — contant", o.diensten, "contant"], ["Cabman — pin", o.diensten, "pin"], ["Cabman — op rekening", o.diensten, "rekening"]].forEach(function (x) {
+      var s = somVan(x[1], function (e) { return e[x[2]]; });
+      g.regels.push({ naam: x[0], bedrag: s, s: split(s) });
+    });
+    if (o.nietVerdeeld > 0.005) g.regels.push({ naam: "Cabman — niet verdeeld", bedrag: o.nietVerdeeld, s: split(o.nietVerdeeld) });
+    [["Uber", o.bron.uber], ["Bolt", o.bron.bolt], ["Overige ritten", o.bron.overig]].forEach(function (x) {
+      if (x[1] || o.platform.length) g.regels.push({ naam: x[0], bedrag: x[1], s: split(x[1]) });
+    });
+    g.maanden = perMaandRijen(o);
+    g.zonderVerdeling = o.diensten.filter(function (e) { return num(e.bedrag) > 0 && Math.abs(num(e.bedrag) - num(e.contant) - num(e.pin) - num(e.rekening)) > 0.01; }).length;
+    return g;
+  }
+
+  function aangifteHtml() {
+    var a = view.aang;
+    var jaren = {};
+    jaren[a.jaar] = true; jaren[Number(todayISO().slice(0, 4))] = true;
+    diensten().concat(rittenAlle()).forEach(function (e) { if (e.date) jaren[Number(e.date.slice(0, 4))] = true; });
+    var jl = Object.keys(jaren).map(Number).sort();
+    var g = aangifteGegevens();
+    var h = "";
+
+    h += '<div class="card perbar"><div class="permodes" role="group" aria-label="Kwartaal">';
+    [1, 2, 3, 4, 0].forEach(function (q) {
+      h += '<button type="button" data-act="aang-q" data-q="' + q + '" aria-pressed="' + (a.q === q ? "true" : "false") + '">' + (q ? "Q" + q : "Heel jaar") + "</button>";
+    });
+    h += '</div><div class="perrow"><label class="inl">Jaar <select data-aang="jaar">';
+    jl.forEach(function (j) { h += '<option value="' + j + '"' + (a.jaar === j ? " selected" : "") + ">" + j + "</option>"; });
+    h += '</select></label><h2 class="perlabel">' + esc(g.label) + "</h2>";
+    h += '<label class="inl">BTW-percentage <input type="number" step="0.1" min="0" max="30" data-aang="btw" value="' + g.btwPct + '" style="width:5.5em"> %</label></div></div>';
+
+    h += '<div class="stats" style="margin-top:14px;">';
+    h += '<div class="card stat money"><div class="label">Omzet incl. BTW</div><div class="value num">' + money(g.totaal.incl) + '</div><div class="sub">' + g.o.dt.count + " diensten · " + g.o.platform.length + " platformritten</div></div>";
+    h += '<div class="card stat accent"><div class="label">BTW over de omzet (' + String(g.btwPct).replace(".", ",") + '%)</div><div class="value num">' + money(g.totaal.btw) + '</div><div class="sub">af te dragen voor aftrek voorbelasting</div></div>';
+    h += '<div class="card stat"><div class="label">Omzet excl. BTW</div><div class="value num">' + money(g.totaal.excl) + '</div><div class="sub">grondslag voor de aangifte</div></div>';
+    h += '<div class="card stat"><div class="label">Kilometers</div><div class="value num">' + km(g.o.dt.totaalKm) + '</div><div class="sub">beladen ' + km(g.o.dt.beladen) + "</div></div>";
+    h += "</div>";
+
+    if (g.zonderVerdeling) h += '<div class="notice" style="margin-top:14px;display:block;">' + g.zonderVerdeling + " diensten in deze periode hebben een bedrag dat niet gelijk is aan contant + pin + op rekening. Controleer die diensten, anders klopt de uitsplitsing niet.</div>";
+    if (!g.o.diensten.length && !g.o.platform.length) h += '<div class="notice" style="margin-top:14px;display:block;">Er zijn in deze periode geen diensten of ritten ingelezen.</div>';
+
+    h += '<div class="section-title"><h2>Omzet per betaalwijze en bron</h2><span class="hint">bedragen in euro</span></div>';
+    h += '<div class="card tablewrap"><table><thead><tr><th>Omzet</th><th class="ta-r">Incl. BTW</th><th class="ta-r">BTW</th><th class="ta-r">Excl. BTW</th></tr></thead><tbody>';
+    g.regels.forEach(function (r) {
+      h += "<tr><td>" + esc(r.naam) + '</td><td class="ta-r num">' + money(r.s.incl) + '</td><td class="ta-r num">' + money(r.s.btw) + '</td><td class="ta-r num">' + money(r.s.excl) + "</td></tr>";
+    });
+    h += '</tbody><tfoot><tr><td>Totaal</td><td class="ta-r num">' + money(g.totaal.incl) + '</td><td class="ta-r num">' + money(g.totaal.btw) + '</td><td class="ta-r num">' + money(g.totaal.excl) + "</td></tr></tfoot></table></div>";
+
+    if (g.maanden.length > 1) h += maandTabelHtml(g.o, "Per maand");
+
+    h += '<div class="section-title"><h2>Ter informatie</h2></div>';
+    h += '<div class="card" style="padding:16px 18px;"><div class="infogrid">';
+    h += '<div><span class="k">Diensten</span><span class="v num">' + g.o.dt.count + "</span></div>";
+    h += '<div><span class="k">Ritten (Cabman)</span><span class="v num">' + g.o.dt.ritten + "</span></div>";
+    h += '<div><span class="k">Diensttijd</span><span class="v num">' + uren(g.o.dt.minuten) + "</span></div>";
+    h += '<div><span class="k">Beladen / onbeladen</span><span class="v num">' + km(g.o.dt.beladen) + " / " + km(g.o.dt.onbeladen) + "</span></div>";
+    h += '<div><span class="k">Platformkosten (Uber/Bolt)</span><span class="v num">' + money(g.o.commissie) + "</span></div>";
+    h += '<div><span class="k">Fooien via platforms</span><span class="v num">' + money(g.o.fooi) + "</span></div>";
+    h += "</div></div>";
+    h += '<p class="mini" style="margin-top:12px;">Uitgangspunt: de bedragen uit Cabman, Uber en Bolt zijn inclusief BTW. Personenvervoer valt normaal in het lage tarief (9%, rubriek 1b van de aangifte); pas het percentage hierboven aan als dat bij jou anders is. De commissie van Uber en Bolt en de BTW daarover (voorbelasting) zit hier niet in. Dit overzicht is een hulpmiddel: laat de definitieve aangifte controleren door je boekhouder.</p>';
+    h += exportBarHtml("aangifte", g.label);
+    return h;
+  }
+
+  /* ---------- scherm: prijscalculator ---------- */
+
+  var calc = { van: "", naar: "", via: "", datum: "", tijd: "", personen: 1, bagage: 0, wacht: 0, retour: false, vast: "", kmHand: "", geo: null, status: "", bezig: false };
+  var tarDraft = null;
+
+  function eur2(v) { return money(v); }
+  function kmTekst(v) { return (Math.round(v * 10) / 10).toLocaleString("nl-NL") + " km"; }
+  function minutenTekst(m) {
+    m = Math.round(m);
+    return m >= 60 ? Math.floor(m / 60) + " u " + pad2(m % 60) + " min" : m + " min";
+  }
+  function inNacht(tijd, t) {
+    if (!tijd) return false;
+    var van = t.nachtVan || "22:00", tot = t.nachtTot || "06:00";
+    return van > tot ? (tijd >= van || tijd < tot) : (tijd >= van && tijd < tot);
+  }
+  function calcBereken() {
+    var t = tarieven();
+    var regels = [];
+    var basis = 0;
+    var vast = calc.vast !== "" && t.vast[Number(calc.vast)] ? t.vast[Number(calc.vast)] : null;
+    var afstand = String(calc.kmHand).trim() !== "" ? num(calc.kmHand) : (calc.geo ? calc.geo.km : null);
+    if (vast) {
+      basis = num(vast.prijs);
+      regels.push(["Vaste ritprijs: " + vast.naam, basis]);
+    } else {
+      if (afstand === null || afstand <= 0) return { fout: "Zoek de afstand op of vul hem zelf in om de prijs te berekenen." };
+      var kmDeel = afstand * num(t.perKm);
+      var wacht = num(calc.wacht) * num(t.wachtPerMin);
+      regels.push(["Instaptarief", num(t.instap)]);
+      regels.push([kmTekst(afstand) + " × " + eur2(t.perKm), kmDeel]);
+      if (wacht) regels.push(["Wachttijd " + num(calc.wacht) + " min × " + eur2(t.wachtPerMin), wacht]);
+      basis = num(t.instap) + kmDeel + wacht;
+      if (basis < num(t.minimum)) { regels.push(["Aanvulling tot minimumtarief", num(t.minimum) - basis]); basis = num(t.minimum); }
+    }
+    var subtotaal = basis;
+    if (num(t.nachtPct) && inNacht(calc.tijd, t)) {
+      var nacht = basis * num(t.nachtPct) / 100;
+      regels.push(["Nachttoeslag " + num(t.nachtPct) + "% (" + t.nachtVan + "–" + t.nachtTot + ")", nacht]); subtotaal += nacht;
+    }
+    if (num(t.weekendPct) && calc.datum) {
+      var dag = new Date(calc.datum + "T12:00:00").getDay();
+      if (dag === 0 || dag === 6) { var we = basis * num(t.weekendPct) / 100; regels.push(["Weekendtoeslag " + num(t.weekendPct) + "%", we]); subtotaal += we; }
+    }
+    if (num(calc.personen) >= num(t.busVanaf) && num(t.busToeslag)) { regels.push(["Grote taxi / bus (vanaf " + num(t.busVanaf) + " personen)", num(t.busToeslag)]); subtotaal += num(t.busToeslag); }
+    var extraBag = Math.max(0, num(calc.bagage) - num(t.bagageGratis));
+    if (extraBag && num(t.bagagePerStuk)) { regels.push([extraBag + " extra " + (extraBag === 1 ? "koffer" : "koffers") + " × " + eur2(t.bagagePerStuk), extraBag * num(t.bagagePerStuk)]); subtotaal += extraBag * num(t.bagagePerStuk); }
+    var totaal = subtotaal;
+    if (calc.retour) {
+      totaal = subtotaal * 2;
+      regels.push(["Retour (heen en terug)", subtotaal]);
+      if (num(t.retourKortingPct)) { var kort = totaal * num(t.retourKortingPct) / 100; regels.push(["Retourkorting " + num(t.retourKortingPct) + "%", -kort]); totaal -= kort; }
+    }
+    var stap = num(t.afronden);
+    var afgerond = stap > 0 ? Math.ceil(totaal / stap - 1e-9) * stap : totaal;
+    if (Math.abs(afgerond - totaal) > 0.004) regels.push(["Afgerond", afgerond - totaal]);
+    afgerond = r2(afgerond);
+    var p = btwPercentage();
+    var btw = r2(afgerond * p / (100 + p));
+    return { regels: regels, totaal: afgerond, btw: btw, excl: r2(afgerond - btw), btwPct: p, afstand: afstand, vast: vast };
+  }
+  function calcTekst(res) {
+    var t = [];
+    t.push("Prijsindicatie taxi — " + TAXI_NAAM);
+    if (calc.van || calc.naar) t.push("Van: " + (calc.geo && calc.geo.vanNaam ? calc.geo.vanNaam : calc.van) + "\nNaar: " + (calc.geo && calc.geo.naarNaam ? calc.geo.naarNaam : calc.naar));
+    if (res.afstand) t.push("Afstand: " + kmTekst(res.afstand) + (calc.geo && calc.geo.min && String(calc.kmHand).trim() === "" ? " (ca. " + minutenTekst(calc.geo.min) + ")" : ""));
+    if (calc.datum || calc.tijd) t.push("Vertrek: " + [calc.datum ? datumKort(calc.datum) : "", calc.tijd].filter(Boolean).join(" ") + " · " + num(calc.personen) + (num(calc.personen) === 1 ? " persoon" : " personen") + (calc.retour ? " · retour" : ""));
+    t.push("Prijs: " + eur2(res.totaal) + " incl. BTW");
+    return t.join("\n");
+  }
+  function calcUitHtml() {
+    var res = calcBereken();
+    if (res.fout) return '<div class="empty" style="padding:20px;"><strong>Nog geen prijs</strong>' + esc(res.fout) + "</div>";
+    var h = '<table class="mini-t"><tbody>';
+    res.regels.forEach(function (r) { h += "<tr><td>" + esc(r[0]) + '</td><td class="ta-r num">' + money(r[1]) + "</td></tr>"; });
+    h += '</tbody></table><div class="calctotal"><span class="l">Totaalprijs</span><span class="v num">' + money(res.totaal) + '</span></div>';
+    h += '<p class="mini">incl. ' + String(res.btwPct).replace(".", ",") + "% BTW (" + money(res.btw) + ") · excl. BTW " + money(res.excl) + "</p>";
+    h += '<div class="exbtns" style="margin-top:12px;"><button type="button" class="btn small" data-act="calc-kopieer">Kopieer tekst</button>';
+    h += '<a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(calcTekst(res)) + '">Stuur via WhatsApp</a></div>';
+    return h;
+  }
+  function calcStatusHtml() {
+    if (calc.bezig) return '<span class="mini">Afstand wordt opgezocht…</span>';
+    if (calc.status) return '<span class="mini' + (calc.geo ? "" : " warn") + '">' + esc(calc.status) + "</span>";
+    return '<span class="mini">Vul van en naar in, of tik de afstand zelf in.</span>';
+  }
+
+  function tarFormHtml() {
+    var t = tarDraft || tarieven();
+    function veld(id, label, waarde, stap, eenheid) {
+      return '<div class="field"><label for="t-' + id + '">' + esc(label) + '</label><input type="number" step="' + (stap || "0.01") + '" inputmode="decimal" id="t-' + id + '" data-tar="' + id + '" value="' + esc(waarde) + '">' + (eenheid ? '<span class="mini">' + esc(eenheid) + "</span>" : "") + "</div>";
+    }
+    var h = '<div class="row4">';
+    h += veld("instap", "Instaptarief", t.instap, "0.01", "euro");
+    h += veld("perKm", "Prijs per kilometer", t.perKm, "0.01", "euro");
+    h += veld("wachtPerMin", "Wachttijd per minuut", t.wachtPerMin, "0.01", "euro");
+    h += veld("minimum", "Minimumtarief", t.minimum, "0.01", "euro");
+    h += "</div>";
+    h += '<div class="row4">';
+    h += veld("nachtPct", "Nachttoeslag", t.nachtPct, "1", "procent");
+    h += '<div class="field"><label for="t-nachtVan">Nacht van</label><input type="time" id="t-nachtVan" data-tar="nachtVan" value="' + esc(t.nachtVan) + '"></div>';
+    h += '<div class="field"><label for="t-nachtTot">Nacht tot</label><input type="time" id="t-nachtTot" data-tar="nachtTot" value="' + esc(t.nachtTot) + '"></div>';
+    h += veld("weekendPct", "Weekendtoeslag", t.weekendPct, "1", "procent (za en zo)");
+    h += "</div>";
+    h += '<div class="row4">';
+    h += veld("busVanaf", "Grote taxi vanaf", t.busVanaf, "1", "personen");
+    h += veld("busToeslag", "Toeslag grote taxi", t.busToeslag, "0.01", "euro");
+    h += veld("bagageGratis", "Koffers gratis", t.bagageGratis, "1", "stuks");
+    h += veld("bagagePerStuk", "Per extra koffer", t.bagagePerStuk, "0.01", "euro");
+    h += "</div>";
+    h += '<div class="row4">';
+    h += veld("retourKortingPct", "Retourkorting", t.retourKortingPct, "1", "procent op heen + terug");
+    h += '<div class="field"><label for="t-afronden">Afronden op</label><select id="t-afronden" data-tar="afronden">';
+    [[0, "niet afronden"], [0.5, "€ 0,50 (omhoog)"], [1, "€ 1 (omhoog)"], [5, "€ 5 (omhoog)"]].forEach(function (o) { h += '<option value="' + o[0] + '"' + (num(t.afronden) === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; });
+    h += "</select></div>";
+    h += veld("btw", "BTW-percentage", t.btw, "0.1", "procent, ook voor de aangifte");
+    h += "</div>";
+    h += '<div class="section-title" style="margin:18px 0 8px;"><h2>Vaste ritprijzen</h2><span class="hint">bijv. Almere → Schiphol; vervangt het km-tarief</span></div>';
+    (t.vast || []).forEach(function (v, i) {
+      h += '<div class="vastrij"><input type="text" data-vast="naam" data-i="' + i + '" value="' + esc(v.naam) + '" placeholder="Naam van de route" aria-label="Naam route ' + (i + 1) + '">';
+      h += '<input type="number" step="0.01" inputmode="decimal" data-vast="prijs" data-i="' + i + '" value="' + esc(v.prijs) + '" placeholder="Prijs" aria-label="Prijs route ' + (i + 1) + '">';
+      h += '<button type="button" class="linkbtn del" data-act="vast-weg" data-i="' + i + '">Verwijderen</button></div>';
+    });
+    h += '<div class="formfoot" style="margin-top:12px;"><button type="button" class="btn ghost small" data-act="vast-erbij">Route toevoegen</button><div class="spacer"></div><button type="button" class="btn" data-act="tar-opslaan">Tarieven opslaan</button></div>';
+    return h;
+  }
+
+  function calcHtml() {
+    var t = tarieven();
+    var h = "";
+    if (!t.bevestigd) {
+      h += '<div class="notice" style="display:block;margin-bottom:14px;"><strong>Startwaarden.</strong> De tarieven hieronder (instap € 4,50, € 2,40 per km enzovoort) zijn voorbeelden, geen echte tarieven van MBThere. Open “Tarieven instellen”, vul je eigen tarieven in en klik op Tarieven opslaan.</div>';
+    }
+    h += '<div class="twocol calcgrid"><div class="card" style="padding:18px;"><div class="section-title" style="margin:0 0 12px;"><h2>Ritprijs berekenen</h2></div>';
+    h += '<div class="field"><label for="c-van">Van</label><input type="text" id="c-van" data-calc="van" value="' + esc(calc.van) + '" placeholder="Adres of plaats, bijv. Schiphol" autocomplete="off"></div>';
+    h += '<div class="field" style="margin-top:10px;"><label for="c-naar">Naar</label><input type="text" id="c-naar" data-calc="naar" value="' + esc(calc.naar) + '" placeholder="Adres of plaats" autocomplete="off"></div>';
+    h += '<div class="field" style="margin-top:10px;"><label for="c-via">Via <span class="opt">optioneel</span></label><input type="text" id="c-via" data-calc="via" value="' + esc(calc.via) + '" placeholder="Tussenstop" autocomplete="off"></div>';
+    h += '<div class="imp" style="margin-top:12px;"><button type="button" class="btn small" data-act="calc-zoek">Afstand opzoeken</button><span id="calc-status">' + calcStatusHtml() + "</span></div>";
+    h += '<div class="row3" style="margin-top:14px;">';
+    h += '<div class="field"><label for="c-km">Afstand zelf invullen (km)</label><input type="number" step="0.1" inputmode="decimal" id="c-km" data-calc="kmHand" value="' + esc(calc.kmHand) + '"></div>';
+    h += '<div class="field"><label for="c-datum">Datum</label><input type="date" id="c-datum" data-calc="datum" value="' + esc(calc.datum) + '"></div>';
+    h += '<div class="field"><label for="c-tijd">Vertrektijd</label><input type="time" id="c-tijd" data-calc="tijd" value="' + esc(calc.tijd) + '"></div>';
+    h += "</div>";
+    h += '<div class="row3" style="margin-top:12px;">';
+    h += '<div class="field"><label for="c-pers">Personen</label><input type="number" min="1" step="1" inputmode="numeric" id="c-pers" data-calc="personen" value="' + esc(calc.personen) + '"></div>';
+    h += '<div class="field"><label for="c-bag">Koffers</label><input type="number" min="0" step="1" inputmode="numeric" id="c-bag" data-calc="bagage" value="' + esc(calc.bagage) + '"></div>';
+    h += '<div class="field"><label for="c-wacht">Wachttijd (min)</label><input type="number" min="0" step="1" inputmode="numeric" id="c-wacht" data-calc="wacht" value="' + esc(calc.wacht) + '"></div>';
+    h += "</div>";
+    h += '<div class="row2" style="margin-top:12px;grid-template-columns:1fr 1fr;">';
+    h += '<div class="field"><label for="c-vast">Vaste ritprijs</label><select id="c-vast" data-calc="vast"><option value="">Geen — reken met kilometers</option>';
+    t.vast.forEach(function (v, i) { h += '<option value="' + i + '"' + (String(calc.vast) === String(i) ? " selected" : "") + ">" + esc(v.naam + " — " + money(v.prijs)) + "</option>"; });
+    h += "</select></div>";
+    h += '<label class="chk" style="align-self:end;padding-bottom:10px;"><input type="checkbox" data-calc="retour"' + (calc.retour ? " checked" : "") + "> Retour (heen en terug)</label>";
+    h += "</div></div>";
+    h += '<div class="card" style="padding:18px;"><div class="section-title" style="margin:0 0 12px;"><h2>Prijs</h2></div><div id="calc-uit">' + calcUitHtml() + "</div>";
+    h += '<p class="mini" style="margin-top:14px;">Afstand en reistijd komen van OpenStreetMap (adres zoeken) en OSRM (route). Rij je een andere route, vul dan de afstand zelf in.</p></div></div>';
+
+    h += '<details class="block"' + (view.calcTarOpen ? " open" : "") + '><summary data-act="calc-tar-toggle">Tarieven instellen</summary><div class="inner" id="tarform">' + tarFormHtml() + "</div></details>";
+    return h;
+  }
+
+  /* ---------- het taxi-tabblad ---------- */
+
+  function taxiHtml() {
+    var h = subnavHtml();
+    if (view.taxiSub === "calc") return h + calcHtml();
+    if (view.taxiSub === "aangifte") return h + aangifteHtml();
+    h += perbarHtml();
+    return h + (view.taxiSub === "ritten" ? rittenHtml() : dienstenHtml());
+  }
+
+
+  /* ---------- Uber/Bolt-overzichten en rit-pdf's inlezen ---------- */
+
+  var IMP_VELDEN = [
+    { id: "datum", label: "Datum (en tijd)" }, { id: "tijd", label: "Tijd (als die apart staat)" },
+    { id: "eindTijd", label: "Eindtijd" }, { id: "bedrag", label: "Bedrag / ritprijs" },
+    { id: "commissie", label: "Commissie / servicekosten" }, { id: "fooi", label: "Fooi" },
+    { id: "betaalwijze", label: "Betaalwijze" }, { id: "km", label: "Afstand (km)" },
+    { id: "ref", label: "Ritnummer" }, { id: "status", label: "Status (geannuleerd overslaan)" },
+    { id: "latVan", label: "Breedtegraad start" }, { id: "lonVan", label: "Lengtegraad start" },
+    { id: "latNaar", label: "Breedtegraad eind" }, { id: "lonNaar", label: "Lengtegraad eind" }
+  ];
+  var IMP_SYN = {
+    ref: ["ritnummer", "rit nummer", "trip id", "trip uuid", "trip/eats id", "order reference", "order id", "order number", "ritid", "rit id", "referentie", "reference", "boekingsnummer", "id"],
+    datum: ["datum", "date", "ophaaltijd", "pickup time", "pick-up time", "pickup date", "start time", "begintijd", "trip start", "order date", "ritdatum", "vertrektijd", "aangevraagd", "request time", "tijdstip", "opgehaald", "starttijd", "begin"],
+    eindTijd: ["afgezet", "drop-off time", "dropoff time", "eindtijd", "aankomsttijd", "end time", "trip end", "afleveringstijd", "afzettijd", "einde"],
+    tijd: ["tijd", "time"],
+    bedrag: ["ritprijs", "rit prijs", "ride price", "total fare", "gross fare", "ride fare", "totale prijs", "totaalbedrag", "totaal", "total", "tarief", "bedrag", "prijs", "price", "amount", "bruto", "gross", "fare"],
+    commissie: ["service fee", "servicekosten", "servicevergoeding", "commission", "commissie", "booking fee", "boekingskosten", "platform fee", "platformkosten", "uber fee", "bolt fee", "fee"],
+    fooi: ["fooi", "tip"],
+    betaalwijze: ["betaalwijze", "betaalmethode", "payment method", "payment type", "betaald via", "betaling", "payment"],
+    km: ["afstand", "distance", "kilometers", "kilometer", "km"],
+    status: ["status", "ritstatus", "trip status", "order status"]
+  };
+  var MAAND_KORT = { jan: 1, feb: 2, mrt: 3, mar: 3, apr: 4, mei: 5, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, okt: 10, oct: 10, nov: 11, dec: 12 };
+
+  function scoreKop(h, syns, alleenExact) {
+    var best = 0;
+    syns.forEach(function (s) {
+      if (h === s) best = Math.max(best, 3);
+      else if (!alleenExact) {
+        if (s.length > 2 && h.indexOf(s) === 0) best = Math.max(best, 2);
+        else if (s.length > 3 && h.indexOf(s) > -1) best = Math.max(best, 1);
+      }
+    });
+    return best;
+  }
+  function autoMap(koppen) {
+    var map = {}, gebruikt = {};
+    var heads = koppen.map(kopNaam);
+    ["ref", "datum", "eindTijd", "tijd", "bedrag", "commissie", "fooi", "betaalwijze", "km", "status"].forEach(function (f) {
+      var best = -1, bs = 0;
+      heads.forEach(function (h, i) {
+        if (gebruikt[i] || !h) return;
+        var s = scoreKop(h, IMP_SYN[f], f === "tijd");
+        if (s > bs) { bs = s; best = i; }
+      });
+      map[f] = best;
+      if (best > -1) gebruikt[best] = true;
+    });
+    heads.forEach(function (h, i) {
+      if (gebruikt[i] || !h) return;
+      var isLat = /(^|[^a-z])lat/.test(h) || /breedte/.test(h);
+      var isLon = /(^|[^a-z])(lon|lng|long)/.test(h) || /lengte/.test(h);
+      if (!isLat && !isLon) return;
+      var eind = /(drop|end|eind|naar|dest|afzet|arriv)/.test(h) || /(^|[^a-z])to([^a-z]|$)/.test(h);
+      var f = (isLat ? "lat" : "lon") + (eind ? "Naar" : "Van");
+      if (map[f] === undefined || map[f] === -1) { map[f] = i; gebruikt[i] = true; }
+    });
+    IMP_VELDEN.forEach(function (f) { if (map[f.id] === undefined) map[f.id] = -1; });
+    return map;
+  }
+  function beterKopRij(matrix) {
+    var beste = 0, score = -1;
+    for (var i = 0; i < Math.min(matrix.length, 20); i++) {
+      var rij = matrix[i] || [];
+      var vol = rij.filter(function (c) { return String(c).trim() !== ""; }).length;
+      if (vol < 2) continue;
+      var hits = 0;
+      rij.forEach(function (c) {
+        var h = kopNaam(c);
+        if (!h) return;
+        var herkend = Object.keys(IMP_SYN).some(function (f) { return scoreKop(h, IMP_SYN[f], f === "tijd") >= 2; });
+        if (herkend) hits++;
+      });
+      if (hits > score) { score = hits; beste = i; }
+    }
+    return beste;
+  }
+
+  function csvRijen(tekst) {
+    var eerste = tekst.split(/\r?\n/, 1)[0] || "";
+    var delim = [";", "\t", ","].map(function (d) { return [d, eerste.split(d).length]; }).sort(function (a, b) { return b[1] - a[1]; })[0][0];
+    var rijen = [], rij = [], cel = "", inQ = false;
+    for (var i = 0; i < tekst.length; i++) {
+      var c = tekst[i];
+      if (inQ) {
+        if (c === '"') { if (tekst[i + 1] === '"') { cel += '"'; i++; } else inQ = false; }
+        else cel += c;
+      } else if (c === '"') inQ = true;
+      else if (c === delim) { rij.push(cel); cel = ""; }
+      else if (c === "\n") { rij.push(cel); rijen.push(rij); rij = []; cel = ""; }
+      else if (c !== "\r") cel += c;
+    }
+    if (cel !== "" || rij.length) { rij.push(cel); rijen.push(rij); }
+    return rijen;
+  }
+
+  function getalUit(v) {
+    if (v === null || v === undefined || v === "") return null;
+    if (typeof v === "number") return isNaN(v) ? null : v;
+    var s = String(v).replace(/[€\s ]|EUR/gi, "");
+    var m = s.match(/-?\d[\d.,]*/);
+    if (!m) return null;
+    var t = m[0];
+    var neg = /^-/.test(s) || /^\(.*\)$/.test(s);
+    var lk = t.lastIndexOf(","), lp = t.lastIndexOf(".");
+    if (lk > -1 && lp > -1) t = lk > lp ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "");
+    else if (lk > -1) t = t.replace(",", ".");
+    var n = parseFloat(t);
+    if (isNaN(n)) return null;
+    return neg && n > 0 ? -n : n;
+  }
+  function datumUitTekst(s) {
+    s = String(s);
+    var d = datumUitCel(s);
+    if (d) return d;
+    var m = s.toLowerCase().match(/(\d{1,2})\s*(jan|feb|mrt|mar|apr|mei|may|jun|jul|aug|sep|okt|oct|nov|dec)[a-z]*\.?,?\s*(\d{4})/);
+    if (m) return m[3] + "-" + pad2(MAAND_KORT[m[2]]) + "-" + pad2(Number(m[1]));
+    return "";
+  }
+  function dtUit(v) {
+    if (v === null || v === undefined || v === "") return { d: "", t: "" };
+    if (Object.prototype.toString.call(v) === "[object Date]" && !isNaN(v.getTime())) {
+      var t0 = tijdUitCel(v);
+      return { d: datumUitCel(v), t: t0 === "00:00" ? "" : t0 };
+    }
+    if (typeof v === "number" && v > 20000 && v < 80000) {
+      var t1 = tijdUitCel(v);
+      return { d: datumUitCel(v), t: t1 === "00:00" ? "" : t1 };
+    }
+    var s = String(v);
+    var tm = s.match(/\b(\d{1,2}):(\d{2})/);
+    return { d: datumUitTekst(s), t: tm ? pad2(Number(tm[1])) + ":" + tm[2] : "" };
+  }
+  function betaalwijzeUit(tekst, bron) {
+    var t = String(tekst || "").toLowerCase();
+    if (bron === "uber" || bron === "bolt") return /cash|contant/.test(t) ? "contant" : "app";
+    if (/op rekening|factuur|invoice|zakelijk|account|rekening/.test(t)) return "rekening";
+    if (/contant|cash/.test(t)) return "contant";
+    if (/pin|debit|maestro|credit|visa|mastercard|card|kaart|ideal|bancontact/.test(t)) return "pin";
+    if (/app|wallet/.test(t)) return "app";
+    return "";
+  }
+  function rondaf(v) { return v === null || v === undefined || v === "" ? null : Math.round(Number(v) * 1000) / 1000; }
+  function coordGetal(v) {
+    var n = getalUit(v);
+    return n === null || isNaN(n) || Math.abs(n) > 180 ? null : n;
+  }
+
+  function rijNaarRaw(rij, map) {
+    function cel(f) { return map[f] > -1 ? rij[map[f]] : ""; }
+    var st = String(cel("status") || "").toLowerCase();
+    if (/cancel|geannul|rejected|afgewezen|no.?show|failed|mislukt/.test(st)) return null;
+    var dt = dtUit(cel("datum"));
+    if (!dt.d) return null;
+    var tijd = dt.t || (cel("tijd") !== "" ? (dtUit(cel("tijd")).t || tijdUitCel(cel("tijd"))) : "");
+    var eind = cel("eindTijd") !== "" ? (dtUit(cel("eindTijd")).t || "") : "";
+    var bedrag = getalUit(cel("bedrag"));
+    var comm = getalUit(cel("commissie"));
+    var ref = String(cel("ref") === null || cel("ref") === undefined ? "" : cel("ref")).trim();
+    if (bedrag === null && !ref) return null;
+    return {
+      date: dt.d, tijd: tijd, eindTijd: eind, bedrag: bedrag === null ? null : r2(bedrag),
+      commissie: comm === null ? null : Math.abs(r2(comm)), fooi: getalUit(cel("fooi")) === null ? null : r2(getalUit(cel("fooi"))),
+      betaalRaw: String(cel("betaalwijze") || ""), km: getalUit(cel("km")) === null ? null : r2(getalUit(cel("km"))), ref: ref,
+      latVan: coordGetal(cel("latVan")), lonVan: coordGetal(cel("lonVan")), latNaar: coordGetal(cel("latNaar")), lonNaar: coordGetal(cel("lonNaar"))
+    };
+  }
+  function impMapRows() {
+    var rijen = [];
+    for (var i = imp.hdr + 1; i < imp.matrix.length; i++) {
+      var r = rijNaarRaw(imp.matrix[i] || [], imp.map);
+      if (r) rijen.push(r);
+    }
+    imp.raw = rijen;
+    imp.rows = impRijen();
+  }
+  /* maakt van de gelezen regels de definitieve ritten, volgens de gekozen opties */
+  function impRijen() {
+    var dl = imp.koppel ? diensten() : [];
+    return (imp.raw || []).map(function (r) {
+      var x = {
+        id: uid(), soort: "rit", date: r.date, tijd: r.tijd || "", eindTijd: r.eindTijd || "", bron: imp.bron,
+        betaalwijze: betaalwijzeUit(r.betaalRaw, imp.bron), bedrag: r.bedrag, commissie: r.commissie, fooi: r.fooi,
+        km: r.km, ref: r.ref || "", note: "",
+        latVan: imp.rondaf ? rondaf(r.latVan) : r.latVan, lonVan: imp.rondaf ? rondaf(r.lonVan) : r.lonVan,
+        latNaar: imp.rondaf ? rondaf(r.latNaar) : r.latNaar, lonNaar: imp.rondaf ? rondaf(r.lonNaar) : r.lonNaar,
+        dienstKey: ""
+      };
+      if (imp.koppel) x.dienstKey = koppelAanDienst(x, dl);
+      return x;
+    });
+  }
+
+  var ritCache = { n: -1, set: null };
+  function ritSleutel(r) {
+    return (r.bron || "") + "|" + (r.ref ? "ref:" + r.ref : r.date + " " + (r.tijd || "") + " " + num(r.bedrag));
+  }
+  function ritBestaatAl(r) {
+    if (ritCache.n !== state.entries.length || !ritCache.set) {
+      ritCache.set = {};
+      state.entries.forEach(function (e) { if (e.soort === "rit") ritCache.set[ritSleutel(e)] = true; });
+      ritCache.n = state.entries.length;
+    }
+    return !!ritCache.set[ritSleutel(r)];
+  }
+
+  function gokBron(tekst, naam) {
+    var t = (String(naam || "") + " " + String(tekst || "").slice(0, 4000)).toLowerCase();
+    if (/uber/.test(t)) return "uber";
+    if (/bolt/.test(t)) return "bolt";
+    return "overig";
+  }
+
+  function leesPlatformBestand(file) {
+    var naam = file.name || "";
+    var isXls = /\.(xlsx|xls|xlsm)$/i.test(naam);
+    var p = isXls
+      ? laadXlsx().then(function () { return file.arrayBuffer(); }).then(function (buf) {
+        var wb = window.XLSX.read(new Uint8Array(buf), { type: "array", cellDates: true });
+        var best = [];
+        wb.SheetNames.forEach(function (n) {
+          var m = window.XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: "" });
+          if (m.length > best.length) best = m;
+        });
+        return best;
+      })
+      : file.text().then(function (t) { return csvRijen(t.replace(/^﻿/, "")); });
+    return p.then(function (matrix) {
+      if (!matrix.length) throw new Error("leeg");
+      var hdr = beterKopRij(matrix);
+      var koppen = (matrix[hdr] || []).map(function (c) { return String(c === null || c === undefined ? "" : c).trim(); });
+      var bron = gokBron(koppen.join(" "), naam);
+      imp = { type: "platform", bestand: naam, bron: bron === "overig" ? "uber" : bron, matrix: matrix, hdr: hdr, koppen: koppen, map: autoMap(koppen), koppel: false, rondaf: false, raw: [], rows: [] };
+      impMapRows();
+      render();
+      window.scrollTo({ top: (document.querySelector(".impcard") || document.body).offsetTop - 20, behavior: "smooth" });
+    });
+  }
+
+  /* ---------- rit-pdf's ---------- */
+
+  var PII = {
+    email: /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,
+    iban: /\b[A-Z]{2}\d{2}\s?[A-Z]{4}\s?\d{4}\s?\d{2,4}\s?\d{0,4}\b/g,
+    tel: /(?:\+31|0031|\b0)[\s-]?[1-9](?:[\s-]?\d){8}\b/g,
+    adres: /\b[1-9]\d{3}\s?[A-Z]{2}\b/g,
+    naam: /(?:passagier|klant|naam|rider|passenger|customer|gast|name)\s*[:\-]\s*[^\n]{1,40}/gi
+  };
+  function scrubTelling(tekst) {
+    var s = {};
+    Object.keys(PII).forEach(function (k) {
+      var gev = String(tekst).match(PII[k]) || [];
+      if (k === "tel") gev = gev.filter(function (x) { return !/\d{1,2}-\d{1,2}-\d{2,4}|\d{4}-\d{2}-\d{2}|\d:\d{2}/.test(x); });
+      s[k] = gev.length;
+    });
+    return s;
+  }
+  var TIJD_RE = /\b(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?\b/g;
+  var BEDRAG_RE = /(€|EUR)?\s*(-?\d{1,3}(?:[.,]\d{3})*[.,]\d{2}|-?\d+[.,]\d{2})(?!\d)(?![.,]\d)(?!\s*(?:km\b|%))(\s*(?:€|EUR))?/gi;
+
+  function parseRittenTekst(tekst) {
+    var regels = String(tekst).split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var blokken = [], huidig = null, datum = "";
+    regels.forEach(function (rg) {
+      var d = datumUitTekst(rg);
+      var tijden = rg.match(TIJD_RE) || [];
+      if (d) datum = d;
+      if (!tijden.length) { if (huidig) huidig.regels.push(rg); return; }
+      var isEind = /afzet|afgezet|drop|eind|aankomst|arriv|\bend\b|\bnaar\b/i.test(rg);
+      if (huidig && !d && isEind && huidig.regels.join(" ").match(TIJD_RE).length < 2) { huidig.regels.push(rg); return; }
+      if (!datum) return;
+      huidig = { datum: d || datum, regels: [rg] };
+      blokken.push(huidig);
+    });
+    var uit = [];
+    blokken.forEach(function (bl) {
+      var t = bl.regels.join("\n");
+      var tijden = (bl.regels.join(" ").match(TIJD_RE) || []).map(function (x) { return tijdUit(x); });
+      var r = { date: bl.datum, tijd: tijden[0] || "", eindTijd: tijden[1] || "", bedrag: null, commissie: null, fooi: null, km: null, ref: "", betaalRaw: t, latVan: null, lonVan: null, latNaar: null, lonNaar: null };
+      /* bedrag: liefst achter een label als totaal of prijs, anders het grootste bedrag met een euroteken */
+      var labeled = null, metTeken = [], kaal = [];
+      bl.regels.forEach(function (rg) {
+        var m, re = new RegExp(BEDRAG_RE.source, "gi"), op = [];
+        while ((m = re.exec(rg))) {
+          var n = getalUit(m[2]);
+          if (n === null) continue;
+          op.push(n);
+          if (m[1] || m[3]) metTeken.push(n); else kaal.push(n);
+        }
+        if (op.length && /totaal|total|te betalen|ritprijs|prijs|fare|bedrag|tarief|amount/i.test(rg) && !/fooi|tip|commissie|service/i.test(rg)) labeled = op[op.length - 1];
+      });
+      if (labeled !== null) r.bedrag = r2(labeled);
+      else if (metTeken.length) r.bedrag = r2(Math.max.apply(null, metTeken));
+      else if (kaal.length) r.bedrag = r2(Math.max.apply(null, kaal));
+      var kmm = t.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
+      if (kmm) r.km = r2(getalUit(kmm[1]));
+      var rm = t.match(/(?:ritnummer|ritnr\.?|rit-?id|trip(?:\s?id)?|order(?:nummer|nr\.?)?|referentie|ref\.?|boekingsnummer|boeking)\s*[:#\-]?\s*([A-Z0-9][A-Z0-9\-]{3,})/i);
+      if (rm && /\d/.test(rm[1]) && !/^\d{1,2}-\d{1,2}-\d{2,4}$/.test(rm[1])) r.ref = rm[1];
+      /* betaalwijze: alleen het stukje achter het label, zodat losse woorden elders niet meetellen */
+      var bm = t.match(/(?:betaalwijze|betaald via|betaalmethode|payment(?: method| type)?)\s*[:\-]?\s*([^\n]{0,30})/i);
+      if (bm) r.betaalRaw = bm[1];
+      var cre = /(-?\d{1,2}\.\d{3,})\s*[,;/ ]\s*(-?\d{1,3}\.\d{3,})/g, cm, paren = [];
+      while ((cm = cre.exec(t))) { if (Math.abs(Number(cm[1])) <= 90 && Math.abs(Number(cm[2])) <= 180) paren.push([Number(cm[1]), Number(cm[2])]); }
+      if (paren[0]) { r.latVan = paren[0][0]; r.lonVan = paren[0][1]; }
+      if (paren[1]) { r.latNaar = paren[1][0]; r.lonNaar = paren[1][1]; }
+      uit.push(r);
+    });
+    return { raw: uit, scrub: scrubTelling(tekst) };
+  }
+
+  function leesRitPdfs(files) {
+    var lijst = Array.prototype.slice.call(files || []);
+    if (!lijst.length) return Promise.resolve();
+    flashNotice(lijst.length === 1 ? "Pdf wordt gelezen…" : lijst.length + " pdf's worden gelezen…");
+    var raw = [], scrub = {}, alleTekst = "", namen = [];
+    return lijst.reduce(function (p, f) {
+      return p.then(function () {
+        return pdfNaarTekst(f).then(function (tekst) {
+          var res = parseRittenTekst(tekst);
+          raw = raw.concat(res.raw);
+          Object.keys(res.scrub).forEach(function (k) { scrub[k] = (scrub[k] || 0) + res.scrub[k]; });
+          alleTekst += tekst.slice(0, 3000);
+          namen.push(f.name);
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      var bron = gokBron(alleTekst, namen.join(" "));
+      imp = { type: "pdf", bestand: namen.join(", "), bron: bron === "overig" && !/uber|bolt/i.test(alleTekst) ? "cabman" : bron, raw: raw, scrub: scrub, koppel: true, rondaf: false, rows: [] };
+      imp.koppel = imp.bron === "cabman";
+      imp.rows = impRijen();
+      render();
+      var el = document.querySelector(".impcard");
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function (err) {
+      var m = (err && err.message) || "";
+      flashNotice(/niet bereikbaar|niet geladen/.test(m)
+        ? "Voor het lezen van pdf's is internet nodig, en dat lukt nu niet."
+        : "Uit deze pdf kwam geen tekst. Bij een gescande pdf lukt het niet.");
+    });
+  }
+
+  function importOpslaan() {
+    if (!imp) return;
+    var nieuw = impRijen().filter(function (r) { return !ritBestaatAl(r); });
+    if (!nieuw.length) { flashNotice("Deze ritten staan er al in."); return; }
+    state.entries = state.entries.concat(nieuw);
+    var eerste = nieuw.map(function (r) { return r.date; }).sort()[0];
+    perFocus(eerste);
+    imp = null;
+    cacheLocal();
+    render();
+    pushMany(nieuw);
+    flashNotice(nieuw.length + " ritten toegevoegd.");
+  }
+
+  function koppelAlles() {
+    var dl = diensten(), upd = [];
+    rittenAlle().forEach(function (r) {
+      if (r.dienstKey) return;
+      var k = koppelAanDienst(r, dl);
+      if (k) { r.dienstKey = k; upd.push(r); }
+    });
+    if (!upd.length) { flashNotice("Er zijn geen ritten gevonden die binnen een dienst vallen."); return; }
+    cacheLocal();
+    render();
+    upd.forEach(function (r) { pushUpdate(r); });
+    flashNotice(upd.length + " ritten gekoppeld aan een dienst.");
+  }
+
+
+  /* ---------- uitdraaien: CSV, Excel en PDF ---------- */
+
+  var JSPDF_URL = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+  var AUTOTABLE_URL = "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js";
+
+  function laadScript(url, test) {
+    if (test()) return Promise.resolve();
+    return new Promise(function (res, rej) {
+      var s = document.createElement("script");
+      s.src = url;
+      s.onload = function () { test() ? res() : rej(new Error("niet geladen")); };
+      s.onerror = function () { rej(new Error("niet bereikbaar")); };
+      document.head.appendChild(s);
+    });
+  }
+  function laadPdfMaker() {
+    return laadScript(JSPDF_URL, function () { return !!(window.jspdf && window.jspdf.jsPDF); }).then(function () {
+      return laadScript(AUTOTABLE_URL, function () { return !!(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API && window.jspdf.jsPDF.API.autoTable); });
+    });
+  }
+
+  function slaOp(naam, blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = naam;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  function csvVanRijen(rows) {
+    return "﻿" + rows.map(function (r) {
+      return r.map(function (c) {
+        if (typeof c === "number") c = String(c).replace(".", ",");
+        c = String(c === null || c === undefined ? "" : c);
+        return /[";\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c;
+      }).join(";");
+    }).join("\r\n");
+  }
+  function nulNum(v) { return v === null || v === undefined || v === "" ? "" : r2(v); }
+  function geld(v) { return v === "" || v === null || v === undefined ? "" : money(v); }
+
+  var EXP_KOP = ["Datum", "Dienstnummer", "Chauffeur", "Kenteken", "Begin", "Einde", "Ritten", "Totaalbedrag", "Contant", "Pin", "Op rekening", "Diensttijd (min)", "Km totaal", "Km beladen", "Km onbeladen", "Opmerking"];
+  var EXP_GELD = [7, 8, 9, 10];
+  var EXP_GETAL = [6, 11, 12, 13, 14];
+  var RIT_KOP = ["Datum", "Tijd", "Einde", "Bron", "Betaalwijze", "Bedrag", "Commissie", "Fooi", "Km", "Ritnummer", "Dienst", "Breedtegraad start", "Lengtegraad start", "Breedtegraad eind", "Lengtegraad eind"];
+  var RIT_GELD = [5, 6, 7];
+
+  function dienstRij(e) {
+    var eind = ((e.eindDate && e.eindDate !== e.date) ? e.eindDate + " " : "") + (e.eindTijd || "");
+    return [e.date, e.dienstnr || "", e.chauffeur || "", e.kenteken || "", e.tijd || "", eind.trim(),
+      nulNum(e.ritten), nulNum(e.bedrag), nulNum(e.contant), nulNum(e.pin), nulNum(e.rekening),
+      nulNum(e.minuten), nulNum(e.totaalKm), nulNum(e.beladen), nulNum(e.onbeladen), e.note || ""];
+  }
+  function ritRij(r) {
+    return [r.date, r.tijd || "", r.eindTijd || "", BRON_LABEL[r.bron] || r.bron || "", BETAAL_LABEL[bucketVanRit(r)],
+      nulNum(r.bedrag), nulNum(r.commissie), nulNum(r.fooi), nulNum(r.km), r.ref || "",
+      r.dienstKey ? String(r.dienstKey).replace(/^nr:|^dt:/, "") : "",
+      r.latVan === null || r.latVan === "" ? "" : r.latVan, r.lonVan === null || r.lonVan === "" ? "" : r.lonVan,
+      r.latNaar === null || r.latNaar === "" ? "" : r.latNaar, r.lonNaar === null || r.lonNaar === "" ? "" : r.lonNaar];
+  }
+  function totaalRij(rijen, kolommen, tekst) {
+    var t = EXP_KOP.map(function () { return ""; });
+    t[0] = tekst;
+    kolommen.forEach(function (k) { t[k] = r2(rijen.reduce(function (s, r) { return s + num(r[k]); }, 0)); });
+    return t;
+  }
+
+  /* alles wat in een uitdraai komt, per soort, in een neutrale vorm */
+  function maakRapport(wat) {
+    var nu = datumKort(todayISO());
+    if (wat === "aangifte") {
+      var g = aangifteGegevens();
+      var rep = { wat: wat, titel: "Aangifteoverzicht omzet", periode: g.label, filter: "", naam: "aangifte-mbthere-" + g.a.jaar + (g.a.q ? "-Q" + g.a.q : ""), secties: [], liggend: false };
+      var kopA = ["Omzet", "Incl. BTW", "BTW " + String(g.btwPct).replace(".", ",") + "%", "Excl. BTW"];
+      var bodyA = g.regels.map(function (r) { return [r.naam, r.s.incl, r.s.btw, r.s.excl]; });
+      rep.secties.push({ kop: "Omzet per betaalwijze en bron", head: kopA, body: bodyA, foot: ["Totaal", g.totaal.incl, g.totaal.btw, g.totaal.excl], geld: [1, 2, 3] });
+      if (g.maanden.length) {
+        rep.secties.push({
+          kop: "Per maand", head: ["Maand", "Diensten", "Contant", "Pin", "Op rekening", "Uber & Bolt", "Totaal", "Km"],
+          body: g.maanden.map(function (x) { return [monthLabel(x.mk), x.diensten, x.contant, x.pin, x.rekening, x.app, x.totaal, x.km]; }),
+          foot: ["Totaal", g.o.dt.count, g.o.bw.contant, g.o.bw.pin, g.o.bw.rekening, g.o.bw.app, g.o.totaal, g.o.dt.totaalKm], geld: [2, 3, 4, 5, 6]
+        });
+      }
+      rep.secties.push({
+        kop: "Ter informatie", head: ["Onderdeel", "Waarde"],
+        body: [["Diensten", g.o.dt.count], ["Ritten (Cabman)", g.o.dt.ritten], ["Diensttijd", uren(g.o.dt.minuten)], ["Kilometers totaal", km(g.o.dt.totaalKm)],
+          ["Kilometers beladen", km(g.o.dt.beladen)], ["Platformritten (Uber/Bolt)", g.o.platform.length], ["Platformkosten (Uber/Bolt)", g.o.commissie], ["Fooien via platforms", g.o.fooi]],
+        geld: [], geldRijen: [6, 7]
+      });
+      rep.notitie = "Bedragen zijn inclusief BTW uitgaande van " + String(g.btwPct).replace(".", ",") + "% BTW (personenvervoer, rubriek 1b). De commissie van Uber en Bolt en de BTW daarover zitten hier niet in. Dit overzicht is een hulpmiddel; laat de aangifte controleren door je boekhouder. Gemaakt op " + nu + ".";
+      return rep;
+    }
+
+    var b = perBereik(), o = overzicht(b);
+    var rep2 = { wat: wat, titel: "Rittenregistratie " + TAXI_NAAM, periode: perLabel(), filter: view.bw === "alle" ? "" : BETAAL_LABEL[view.bw], naam: "rittenregistratie-mbthere-" + perBestandsnaam() + (view.bw === "alle" ? "" : "-" + view.bw), secties: [], liggend: true };
+    var maanden = perMaandRijen(o);
+    var samen = {
+      kop: "Omzet per betaalwijze", head: ["Betaalwijze", "Bedrag", "Aandeel"],
+      body: [["Contant", o.bw.contant, pct(o.bw.contant, o.totaal)], ["Pin", o.bw.pin, pct(o.bw.pin, o.totaal)], ["Op rekening", o.bw.rekening, pct(o.bw.rekening, o.totaal)], ["Uber & Bolt (app)", o.bw.app, pct(o.bw.app, o.totaal)]],
+      foot: ["Totaal omzet", o.totaal, ""], geld: [1]
+    };
+    if (o.nietVerdeeld > 0.005) samen.body.push(["Waarvan niet verdeeld (Cabman)", o.nietVerdeeld, ""]);
+    var perMaandSec = maanden.length > 1 ? {
+      kop: "Per maand", head: ["Maand", "Diensten", "Ritten", "Contant", "Pin", "Op rekening", "Uber & Bolt", "Totaal", "Km"],
+      body: maanden.map(function (x) { return [monthLabel(x.mk), x.diensten, x.ritten, x.contant, x.pin, x.rekening, x.app, x.totaal, x.km]; }),
+      foot: ["Totaal", o.dt.count, o.dt.ritten, o.bw.contant, o.bw.pin, o.bw.rekening, o.bw.app, o.totaal, o.dt.totaalKm], geld: [3, 4, 5, 6, 7]
+    } : null;
+
+    if (wat === "ritten") {
+      var lijst = rittenGefilterd(b);
+      rep2.titel = "Ritten " + TAXI_NAAM;
+      rep2.naam = "ritten-mbthere-" + perBestandsnaam() + (view.bw === "alle" ? "" : "-" + view.bw);
+      var rr = lijst.map(ritRij);
+      var tot = RIT_KOP.map(function () { return ""; });
+      tot[0] = "Totaal (" + lijst.length + " ritten)";
+      RIT_GELD.forEach(function (k) { tot[k] = r2(rr.reduce(function (s, r) { return s + num(r[k]); }, 0)); });
+      tot[8] = r2(rr.reduce(function (s, r) { return s + num(r[8]); }, 0));
+      rep2.secties.push({ kop: "Ritten", head: RIT_KOP, body: rr, foot: tot, geld: RIT_GELD, csvHoofd: true });
+      return rep2;
+    }
+
+    var dl = dienstenFilter(o.diensten);
+    var rows = dl.map(dienstRij);
+    rep2.secties.push(samen);
+    if (perMaandSec) rep2.secties.push(perMaandSec);
+    var voet = totaalRij(rows, EXP_GELD.concat(EXP_GETAL), "Totaal (" + dl.length + " diensten)");
+    rep2.secties.push({ kop: "Diensten", head: EXP_KOP, body: rows, foot: voet, geld: EXP_GELD, csvHoofd: true });
+    var plat = o.platform.filter(function (r) { return view.bw === "alle" || bucketVanRit(r) === view.bw; });
+    if (plat.length) {
+      var pr = plat.map(ritRij);
+      var pt = RIT_KOP.map(function () { return ""; });
+      pt[0] = "Totaal (" + plat.length + " ritten)";
+      RIT_GELD.forEach(function (k) { pt[k] = r2(pr.reduce(function (s, r) { return s + num(r[k]); }, 0)); });
+      rep2.secties.push({ kop: "Uber, Bolt en overige ritten", head: RIT_KOP, body: pr, foot: pt, geld: RIT_GELD, csvHoofd: true });
+    }
+    return rep2;
+  }
+
+  function exportCsvRapport(rep) {
+    var rows = [[rep.titel], ["Periode", rep.periode]];
+    if (rep.filter) rows.push(["Filter", rep.filter]);
+    var haalHoofd = rep.secties.filter(function (s) { return s.csvHoofd; });
+    /* vlak bestand: alleen de hoofdtabel(len) onder elkaar, samenvatting bovenaan */
+    rep.secties.forEach(function (s) {
+      rows.push([]);
+      rows.push([s.kop]);
+      rows.push(s.head);
+      s.body.forEach(function (r) { rows.push(r); });
+      if (s.foot) rows.push(s.foot);
+    });
+    void haalHoofd;
+    slaOp(rep.naam + ".csv", new Blob([csvVanRijen(rows)], { type: "text/csv;charset=utf-8" }));
+  }
+
+  function exportXlsxRapport(rep) {
+    return laadXlsx().then(function (X) {
+      var wb = X.utils.book_new();
+      var samen = [[rep.titel], ["Periode", rep.periode]];
+      if (rep.filter) samen.push(["Filter", rep.filter]);
+      samen.push(["Gemaakt op", datumKort(todayISO())]);
+      var eerste = true;
+      rep.secties.forEach(function (s, idx) {
+        var apart = s.csvHoofd;
+        var aoa = apart ? [s.head].concat(s.body) : null;
+        if (apart) {
+          if (s.foot) aoa.push([], s.foot);
+          var ws = X.utils.aoa_to_sheet(aoa);
+          ws["!cols"] = s.head.map(function (h, i) { return { wch: Math.max(10, Math.min(28, String(h).length + 4)) }; });
+          var rng = X.utils.decode_range(ws["!ref"]);
+          for (var R = 1; R <= rng.e.r; R++) {
+            (s.geld || []).forEach(function (c) {
+              var cel = ws[X.utils.encode_cell({ r: R, c: c })];
+              if (cel && typeof cel.v === "number") cel.z = '"€" #,##0.00';
+            });
+          }
+          ws["!freeze"] = { xSplit: 0, ySplit: 1 };
+          X.utils.book_append_sheet(wb, ws, s.kop.replace(/[\\\/\?\*\[\]:]/g, " ").slice(0, 30));
+        } else {
+          samen.push([]);
+          samen.push([s.kop]);
+          samen.push(s.head);
+          s.body.forEach(function (r) { samen.push(r); });
+          if (s.foot) samen.push(s.foot);
+        }
+        void idx; void eerste;
+      });
+      if (samen.length > 3 || !wb.SheetNames.length) {
+        var wsS = X.utils.aoa_to_sheet(samen);
+        wsS["!cols"] = [{ wch: 34 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 12 }];
+        var rg = X.utils.decode_range(wsS["!ref"]);
+        for (var R2 = 0; R2 <= rg.e.r; R2++) {
+          for (var C2 = 1; C2 <= rg.e.c; C2++) {
+            var c2 = wsS[X.utils.encode_cell({ r: R2, c: C2 })];
+            if (c2 && typeof c2.v === "number") c2.z = '#,##0.00';
+          }
+        }
+        /* geldkolommen in de samenvatting krijgen een euroteken */
+        var geldKol = {};
+        var rijNr = 0;
+        samen.forEach(function (r, i) { void r; void i; });
+        rep.secties.filter(function (s) { return !s.csvHoofd; }).forEach(function (s) {
+          var start = samen.indexOf(s.head);
+          if (start < 0) return;
+          for (var k = 0; k < s.body.length + (s.foot ? 1 : 0); k++) {
+            (s.geld || []).forEach(function (c) {
+              var cel = wsS[X.utils.encode_cell({ r: start + 1 + k, c: c })];
+              if (cel && typeof cel.v === "number") cel.z = '"€" #,##0.00';
+            });
+            (s.geldRijen || []).forEach(function (rr) {
+              if (k === rr) { var cel2 = wsS[X.utils.encode_cell({ r: start + 1 + k, c: 1 })]; if (cel2 && typeof cel2.v === "number") cel2.z = '"€" #,##0.00'; }
+            });
+          }
+        });
+        void geldKol; void rijNr;
+        /* de samenvatting hoort vooraan */
+        X.utils.book_append_sheet(wb, wsS, "Samenvatting");
+        wb.SheetNames.unshift(wb.SheetNames.pop());
+      }
+      X.writeFile(wb, rep.naam + ".xlsx");
+    });
+  }
+
+  function exportPdfRapport(rep) {
+    return laadPdfMaker().then(function () {
+      var J = window.jspdf.jsPDF;
+      var doc = new J({ orientation: rep.liggend ? "landscape" : "portrait", unit: "pt", format: "a4" });
+      var W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+      var m = 40;
+      doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.setTextColor(23, 33, 30);
+      doc.text(rep.titel, m, 48);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.setTextColor(76, 90, 86);
+      var regel = "Periode: " + rep.periode + (rep.filter ? "   ·   Filter: " + rep.filter : "");
+      doc.text(regel, m, 66);
+      doc.text(TAXI_NAAM + "   ·   gemaakt op " + datumKort(todayISO()), m, 80);
+      var y = 98;
+      function fmt(s, kol, waarde, rijNr, isFoot) {
+        if (typeof waarde !== "number") return String(waarde === null || waarde === undefined ? "" : waarde);
+        if ((s.geld || []).indexOf(kol) > -1) return money(waarde);
+        if ((s.geldRijen || []).indexOf(rijNr) > -1 && kol === 1 && !isFoot) return money(waarde);
+        return String(waarde).replace(".", ",");
+      }
+      rep.secties.forEach(function (s) {
+        if (y > H - 110) { doc.addPage(); y = 44; }
+        doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.setTextColor(28, 95, 98);
+        doc.text(s.kop, m, y);
+        var body = s.body.map(function (r, ri) { return r.map(function (c, ci) { return fmt(s, ci, c, ri, false); }); });
+        var foot = s.foot ? [s.foot.map(function (c, ci) { return fmt(s, ci, c, -1, true); })] : undefined;
+        var rechts = {};
+        s.head.forEach(function (h, i) {
+          var voorbeeld = s.body.length ? s.body[0][i] : (s.foot ? s.foot[i] : "");
+          if (typeof voorbeeld === "number" || (s.geld || []).indexOf(i) > -1) rechts[i] = { halign: "right" };
+        });
+        var klein = s.head.length > 10;
+        doc.autoTable({
+          startY: y + 8, head: [s.head], body: body, foot: foot, theme: "grid", margin: { left: m, right: m, bottom: 44 },
+          styles: { font: "helvetica", fontSize: klein ? 6.8 : 8.6, cellPadding: klein ? 2.2 : 3.4, textColor: [23, 33, 30], lineColor: [220, 227, 223], lineWidth: 0.5, overflow: "linebreak" },
+          headStyles: { fillColor: [28, 95, 98], textColor: 255, fontStyle: "bold" },
+          footStyles: { fillColor: [223, 237, 235], textColor: [16, 63, 66], fontStyle: "bold" },
+          alternateRowStyles: { fillColor: [246, 249, 247] },
+          columnStyles: rechts, showFoot: "lastPage"
+        });
+        y = doc.lastAutoTable.finalY + 24;
+      });
+      if (rep.notitie) {
+        if (y > H - 90) { doc.addPage(); y = 44; }
+        doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(124, 138, 133);
+        doc.text(doc.splitTextToSize(rep.notitie, W - 2 * m), m, y);
+      }
+      var n = doc.internal.getNumberOfPages();
+      for (var i = 1; i <= n; i++) {
+        doc.setPage(i); doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(124, 138, 133);
+        doc.text("Pagina " + i + " van " + n, W - m, H - 20, { align: "right" });
+        doc.text(TAXI_NAAM + " · " + rep.titel, m, H - 20);
+      }
+      doc.save(rep.naam + ".pdf");
+    });
+  }
+
+  function exportActie(wat, fmt) {
+    var rep;
+    try { rep = maakRapport(wat); } catch (err) { flashNotice("Het overzicht kon niet worden samengesteld."); return; }
+    flashNotice(fmt === "csv" ? "CSV wordt klaargezet…" : (fmt === "xlsx" ? "Excel wordt klaargezet…" : "PDF wordt klaargezet…"));
+    var p;
+    if (fmt === "csv") p = Promise.resolve(exportCsvRapport(rep));
+    else if (fmt === "xlsx") p = exportXlsxRapport(rep);
+    else p = exportPdfRapport(rep);
+    p.then(function () { flashNotice("Klaar — het bestand staat in je downloads."); })
+      .catch(function (err) {
+        var msg = (err && err.message) || "";
+        flashNotice(/niet bereikbaar|niet geladen/.test(msg)
+          ? "Voor Excel en PDF is internet nodig om de lezer te laden, en dat lukt nu niet. CSV werkt ook zonder internet."
+          : "Het bestand kon niet worden gemaakt. Probeer CSV, dat werkt altijd.");
+      });
+  }
+
+
   /* ---------- render ---------- */
 
   function segLocaties(sel) {
@@ -1372,7 +3033,7 @@
     html += '<p class="eyebrow">' + esc(ROL) + "</p>";
     html += "<h1>Administratie " + esc(NAAM) + "</h1>";
     html += view.tab === "taxi"
-      ? '<p class="lede">Rittenregistratie van ' + esc(TAXI_NAAM) + ', per dienst. Lees de dienstenrapportage uit Cabman in als excel of csv, of voeg een dienst handmatig toe.</p>'
+      ? '<p class="lede">Rittenregistratie van ' + esc(TAXI_NAAM) + ': diensten uit Cabman, ritten van Uber en Bolt, uitdraaien voor je boekhouder en de aangifte, en een prijscalculator.</p>'
       : '<p class="lede">Elke boeking wordt hier vastgelegd zoals in het Excel-overzicht: locatie, boekingsnummer, tijden, omzet, wat er op locatie is afgerekend en de vergoeding voor ' + esc(NAAM) + ". Onderaan staan de facturen en uitbetalingen met het openstaande saldo.</p>";
     html += "</div>";
     html += '<div class="headtools">';
@@ -1626,143 +3287,6 @@
     return html;
   }
 
-  function taxiHtml() {
-    var list = dienstenVanMaand(view.month);
-    var t = dienstTotalen(list);
-    var editing = view.editingDienst ? state.entries.filter(function (e) { return e.id === view.editingDienst; })[0] : null;
-    var html = "";
-
-    html += '<div class="monthbar">';
-    html += '<button class="iconbtn" data-act="prev-month" aria-label="Vorige maand">\u2039</button>';
-    html += "<h2>" + esc(monthLabel(view.month)) + "</h2>";
-    html += '<button class="iconbtn" data-act="next-month" aria-label="Volgende maand">\u203a</button>';
-    html += '<div class="spacer"></div>';
-    if (view.month !== monthKey(todayISO())) html += '<button class="btn ghost small" data-act="this-month">Naar deze maand</button>';
-    html += "</div>";
-
-    html += '<div class="stats">';
-    html += '<div class="card stat accent"><div class="label">Diensten</div><div class="value num">' + t.count + '</div><div class="sub">' + t.ritten + (t.ritten === 1 ? " rit" : " ritten") + "</div></div>";
-    html += '<div class="card stat money"><div class="label">Totaalbedrag</div><div class="value num">' + money(t.bedrag) + '</div><div class="sub">contant ' + money(t.contant) + ' \u00b7 pin ' + money(t.pin) + ' \u00b7 rekening ' + money(t.rekening) + "</div></div>";
-    html += '<div class="card stat"><div class="label">Totale kilometers</div><div class="value num">' + km(t.totaalKm) + '</div><div class="sub">beladen ' + km(t.beladen) + ' \u00b7 onbeladen ' + km(t.onbeladen) + "</div></div>";
-    html += '<div class="card stat"><div class="label">Diensttijd</div><div class="value num">' + uren(t.minuten) + '</div><div class="sub">' + Math.round(num(t.minuten)) + " minuten</div></div>";
-    html += "</div>";
-
-    /* inlezen uit Cabman */
-    html += '<details class="block"' + (list.length ? "" : " open") + "><summary>Diensten inlezen uit Cabman</summary><div class=\"inner\">";
-    html += '<p class="mini">Download in Cabman de dienstenrapportage als excel of csv en sleep het bestand hierheen. De kolommen van Cabman worden op naam herkend, van Dienstnummer tot Onbeladen kilometers. Diensten die er al in staan worden overgeslagen.</p>';
-    html += '<div class="drop" id="ritzone">';
-    html += '<input type="file" id="r-file" accept=".xlsx,.xlsm,.xls,.csv,.pdf,application/pdf" multiple hidden>';
-    html += '<button type="button" class="btn ghost small" data-act="kies-ritbestand">Bestand kiezen</button>';
-    html += '<span class="mini">of sleep de dienstenrapportage hierheen</span>';
-    html += "</div>";
-    if (!diensten().length) {
-      html += '<div class="imp" style="margin-top:14px;"><button class="btn small" data-act="imp-diensten">329 diensten uit de rapportage 2026 overnemen</button><span class="mini">jaaroverzicht 01-01-2026 t/m 31-12-2026</span></div>';
-    }
-    html += "</div></details>";
-
-    /* formulier */
-    html += '<div class="section-title"><h2>' + (editing ? "Dienst bewerken" : "Dienst toevoegen") + '</h2><span class="hint">handmatig invoeren</span></div>';
-    html += '<form class="card entry" id="dienstform">';
-    html += '<div class="row4">';
-    html += '<div class="field"><label for="d-nr">Dienstnummer</label><input type="text" id="d-nr" value="' + esc(dienstDraft.dienstnr) + '"></div>';
-    html += '<div class="field"><label for="d-chauffeur">Chauffeur</label><input type="text" id="d-chauffeur" value="' + esc(dienstDraft.chauffeur) + '"></div>';
-    html += '<div class="field"><label for="d-kenteken">Kenteken</label><input type="text" id="d-kenteken" value="' + esc(dienstDraft.kenteken) + '"></div>';
-    html += '<div class="field"><label for="d-ritten">Aantal ritten</label><input type="number" step="1" inputmode="numeric" id="d-ritten" value="' + esc(dienstDraft.ritten) + '"></div>';
-    html += "</div>";
-
-    html += '<div class="row4">';
-    html += '<div class="field"><label for="d-date">Begin dienst datum</label><input type="date" id="d-date" value="' + esc(dienstDraft.date) + '" required></div>';
-    html += '<div class="field"><label for="d-tijd">Begin dienst tijd</label><input type="time" id="d-tijd" value="' + esc(dienstDraft.tijd) + '"></div>';
-    html += '<div class="field"><label for="d-einddate">Einde dienst datum</label><input type="date" id="d-einddate" value="' + esc(dienstDraft.eindDate) + '"></div>';
-    html += '<div class="field"><label for="d-eindtijd">Einde dienst tijd</label><input type="time" id="d-eindtijd" value="' + esc(dienstDraft.eindTijd) + '"></div>';
-    html += "</div>";
-
-    html += '<div class="row5">';
-    html += '<div class="field"><label for="d-bedrag">Totaal bedrag</label><input type="number" step="0.01" inputmode="decimal" id="d-bedrag" value="' + esc(dienstDraft.bedrag) + '"></div>';
-    html += '<div class="field"><label for="d-contant">Totaal contant</label><input type="number" step="0.01" inputmode="decimal" id="d-contant" value="' + esc(dienstDraft.contant) + '"></div>';
-    html += '<div class="field"><label for="d-rekening">Totaal op rekening</label><input type="number" step="0.01" inputmode="decimal" id="d-rekening" value="' + esc(dienstDraft.rekening) + '"></div>';
-    html += '<div class="field"><label for="d-pin">Totaal pin</label><input type="number" step="0.01" inputmode="decimal" id="d-pin" value="' + esc(dienstDraft.pin) + '"></div>';
-    html += '<div class="field"><label for="d-minuten">Diensttijd in minuten</label><input type="number" step="1" inputmode="numeric" id="d-minuten" value="' + esc(dienstDraft.minuten) + '"></div>';
-    html += "</div>";
-
-    html += '<div class="row5">';
-    html += '<div class="field"><label for="d-startkm">Start km</label><input type="number" step="0.01" inputmode="decimal" id="d-startkm" value="' + esc(dienstDraft.startKm) + '"></div>';
-    html += '<div class="field"><label for="d-eindkm">Einde km</label><input type="number" step="0.01" inputmode="decimal" id="d-eindkm" value="' + esc(dienstDraft.eindKm) + '"></div>';
-    html += '<div class="field"><label for="d-dashstart">Dashboard start km</label><input type="number" step="0.01" inputmode="decimal" id="d-dashstart" value="' + esc(dienstDraft.dashStart) + '"></div>';
-    html += '<div class="field"><label for="d-dasheind">Dashboard einde km</label><input type="number" step="0.01" inputmode="decimal" id="d-dasheind" value="' + esc(dienstDraft.dashEind) + '"></div>';
-    html += '<div class="field"><label for="d-totaalkm">Totale kilometers</label><input type="number" step="0.01" inputmode="decimal" id="d-totaalkm" value="' + esc(dienstDraft.totaalKm) + '"></div>';
-    html += "</div>";
-
-    html += '<div class="row3">';
-    html += '<div class="field"><label for="d-beladen">Beladen km</label><input type="number" step="0.01" inputmode="decimal" id="d-beladen" value="' + esc(dienstDraft.beladen) + '"></div>';
-    html += '<div class="field"><label for="d-onbeladen">Onbeladen km</label><input type="number" step="0.01" inputmode="decimal" id="d-onbeladen" value="' + esc(dienstDraft.onbeladen) + '"></div>';
-    html += '<div class="field"><label for="d-note">Opmerking <span class="opt">optioneel</span></label><input type="text" id="d-note" value="' + esc(dienstDraft.note) + '"></div>';
-    html += "</div>";
-
-    html += '<div class="formfoot"><div class="preview"><span class="u num">' + money(dienstDraft.bedrag) + '</span><span class="sep">\u00b7</span><span class="e num">' + esc(dienstDraft.totaalKm || 0) + ' km</span></div><div class="spacer"></div>';
-    if (editing) html += '<button type="button" class="btn ghost" data-act="cancel-dienst">Annuleren</button>';
-    html += '<button type="submit" class="btn">' + (editing ? "Wijziging opslaan" : "Dienst toevoegen") + "</button></div>";
-    html += "</form>";
-
-    /* tabel */
-    html += '<div class="section-title"><h2>Diensten</h2><span class="hint">' + esc(monthLabel(view.month)) + "</span></div>";
-    html += '<div class="card tablewrap">';
-    if (!list.length) {
-      html += '<div class="empty"><strong>Nog geen diensten in deze maand</strong>Sleep de dienstenrapportage uit Cabman hierheen of voeg een dienst handmatig toe.</div>';
-    } else {
-      html += '<table><thead><tr><th>Datum</th><th>Dienst</th><th>Tijd</th><th class="ta-r">Ritten</th><th class="ta-r">Km</th><th class="ta-r">Bedrag</th><th></th></tr></thead><tbody>';
-      list.forEach(function (e) {
-        var d = dateOf(e);
-        html += '<tr data-id="' + esc(e.id) + '">';
-        html += '<td class="date"><span class="dow">' + d.toLocaleDateString("nl-NL", { weekday: "short" }) + '</span><span class="num">' + d.toLocaleDateString("nl-NL", { day: "2-digit", month: "2-digit" }) + "</span></td>";
-        html += "<td>" + (e.dienstnr ? '<span class="num">' + esc(e.dienstnr) + "</span>" : '<span class="note">\u2014</span>');
-        if (e.kenteken || e.chauffeur) html += '<span class="note">' + esc([e.kenteken, e.chauffeur].filter(Boolean).join(" \u00b7 ")) + "</span>";
-        if (e.note) html += '<span class="note">' + esc(e.note) + "</span>";
-        html += "</td>";
-        html += '<td class="num">' + esc(e.tijd || "\u2014") + " \u2013 " + esc(e.eindTijd || "\u2014");
-        html += '<span class="note num">' + uren(e.minuten) + "</span></td>";
-        html += '<td class="ta-r num">' + (num(e.ritten) || "\u2014") + "</td>";
-        html += '<td class="ta-r num">' + km(e.totaalKm) + '<span class="note num">' + (num(e.beladen) ? "beladen " + km(e.beladen) : "") + "</span></td>";
-        html += '<td class="ta-r num">' + (num(e.bedrag) ? money(e.bedrag) : "\u2014");
-        var wijzen = [];
-        if (num(e.contant)) wijzen.push("cash " + money(e.contant));
-        if (num(e.pin)) wijzen.push("pin " + money(e.pin));
-        if (num(e.rekening)) wijzen.push("rek. " + money(e.rekening));
-        if (wijzen.length) html += '<span class="note num">' + esc(wijzen.join(" \u00b7 ")) + "</span>";
-        html += "</td>";
-        html += '<td><div class="acts"><button class="linkbtn" data-act="edit-dienst" data-id="' + esc(e.id) + '">Bewerken</button><button class="linkbtn del" data-act="del" data-id="' + esc(e.id) + '">Verwijderen</button></div></td>';
-        html += "</tr>";
-      });
-      html += '</tbody><tfoot><tr><td colspan="2">Totaal ' + esc(monthLabel(view.month)) + " \u00b7 " + t.count + ' diensten</td><td class="num">' + uren(t.minuten) + '</td><td class="ta-r num">' + t.ritten + '</td><td class="ta-r num">' + km(t.totaalKm) + '</td><td class="ta-r num">' + money(t.bedrag) + "</td><td></td></tr></tfoot></table>";
-    }
-    html += "</div>";
-
-    html += '<div class="toolbar">';
-    html += '<button class="btn ghost small" data-act="csv-diensten-maand">CSV van ' + esc(monthLabel(view.month)) + "</button>";
-    html += '<button class="btn ghost small" data-act="csv-diensten-alles">CSV van alle maanden</button>';
-    html += "</div>";
-
-    /* jaaroverzicht */
-    var maanden = {};
-    diensten().forEach(function (e) { maanden[monthKey(e.date)] = true; });
-    var mkeys = Object.keys(maanden).sort();
-    if (mkeys.length > 1) {
-      html += '<div class="yearly"><div class="section-title"><h2>Alle maanden</h2></div>';
-      html += '<div class="card tablewrap"><table><thead><tr><th>Maand</th><th class="ta-r">Diensten</th><th class="ta-r">Ritten</th><th class="ta-r">Diensttijd</th><th class="ta-r">Km</th><th class="ta-r">Beladen</th><th class="ta-r">Bedrag</th></tr></thead><tbody>';
-      var g = { c: 0, ritten: 0, minuten: 0, totaalKm: 0, beladen: 0, bedrag: 0 };
-      mkeys.forEach(function (mk) {
-        var mt = dienstTotalen(dienstenVanMaand(mk));
-        g.c += mt.count; g.ritten += mt.ritten; g.minuten += mt.minuten;
-        g.totaalKm += mt.totaalKm; g.beladen += mt.beladen; g.bedrag += mt.bedrag;
-        html += '<tr class="' + (mk === view.month ? "cur" : "") + '"><td><button class="monthlink" data-act="goto-month" data-month="' + mk + '">' + esc(monthLabel(mk)) + "</button></td>";
-        html += '<td class="ta-r num">' + mt.count + '</td><td class="ta-r num">' + mt.ritten + '</td><td class="ta-r num">' + uren(mt.minuten) + '</td><td class="ta-r num">' + km(mt.totaalKm) + '</td><td class="ta-r num">' + km(mt.beladen) + '</td><td class="ta-r num">' + money(mt.bedrag) + "</td></tr>";
-      });
-      html += '</tbody><tfoot><tr><td>Totaal</td><td class="ta-r num">' + g.c + '</td><td class="ta-r num">' + g.ritten + '</td><td class="ta-r num">' + uren(g.minuten) + '</td><td class="ta-r num">' + km(r2(g.totaalKm)) + '</td><td class="ta-r num">' + km(r2(g.beladen)) + '</td><td class="ta-r num">' + money(g.bedrag) + "</td></tr></tfoot></table></div></div>";
-    }
-
-    return html;
-  }
-
   /* ---------- CSV ---------- */
 
   function csvFor(list, betList, titel) {
@@ -1855,6 +3379,7 @@
         var dichtst = maanden.filter(function (mk) { return mk <= view.month; }).pop() || maanden[maanden.length - 1];
         view.month = dichtst;
       }
+      if (view.tab === "taxi") perInit();
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
@@ -2054,6 +3579,7 @@
       dienstDraft.kenteken = vorige.kenteken;
       dienstDraft.date = vorige.date;
       view.month = monthKey(dvelden.date);
+      perFocus(dvelden.date);
       render();
       return;
     }
@@ -2117,9 +3643,249 @@
 
 
   /* bestanden slepen */
+
+  /* ---------- prijscalculator: afstand opzoeken ---------- */
+
+  var geoCache = {};
+  var laatsteGeo = 0;
+  function wacht(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+  function zoekPlaats(q) {
+    q = String(q || "").trim();
+    if (!q) return Promise.reject(new Error("leeg"));
+    if (geoCache[q]) return Promise.resolve(geoCache[q]);
+    var vertraging = Math.max(0, 1100 - (Date.now() - laatsteGeo));
+    return wacht(vertraging).then(function () {
+      laatsteGeo = Date.now();
+      return fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=nl,be,de&accept-language=nl&q=" + encodeURIComponent(q));
+    }).then(function (r) {
+      if (!r.ok) throw new Error("zoeken mislukt");
+      return r.json();
+    }).then(function (lijst) {
+      if (!lijst || !lijst.length) { var e = new Error("niet gevonden"); e.plaats = q; throw e; }
+      var x = { lat: Number(lijst[0].lat), lon: Number(lijst[0].lon), naam: String(lijst[0].display_name || q).split(",").slice(0, 3).join(",").trim() };
+      geoCache[q] = x;
+      return x;
+    });
+  }
+  function calcZoek() {
+    if (!String(calc.van).trim() || !String(calc.naar).trim()) {
+      calc.status = "Vul bij Van en Naar een adres of plaats in.";
+      calc.geo = null;
+      calcVerversUit();
+      return;
+    }
+    calc.bezig = true; calc.status = ""; calc.geo = null;
+    calcVerversUit();
+    var punten = [calc.van, calc.via, calc.naar].filter(function (x) { return String(x || "").trim(); });
+    var gevonden = [];
+    punten.reduce(function (p, q) {
+      return p.then(function () { return zoekPlaats(q).then(function (x) { gevonden.push(x); }); });
+    }, Promise.resolve()).then(function () {
+      var pad = gevonden.map(function (x) { return x.lon + "," + x.lat; }).join(";");
+      return fetch("https://router.project-osrm.org/route/v1/driving/" + pad + "?overview=false");
+    }).then(function (r) {
+      if (!r.ok) throw new Error("route mislukt");
+      return r.json();
+    }).then(function (j) {
+      if (!j || !j.routes || !j.routes.length) throw new Error("geen route");
+      var rt = j.routes[0];
+      calc.geo = { km: Math.round(rt.distance / 100) / 10, min: Math.round(rt.duration / 60), vanNaam: gevonden[0].naam, naarNaam: gevonden[gevonden.length - 1].naam };
+      calc.kmHand = "";
+      calc.status = "Gevonden: " + kmTekst(calc.geo.km) + ", ongeveer " + minutenTekst(calc.geo.min) + " rijden.";
+    }).catch(function (err) {
+      calc.geo = null;
+      calc.status = err && err.plaats ? "“" + err.plaats + "” is niet gevonden. Probeer een straat of plaats met woonplaats." : "Afstand opzoeken lukt nu niet. Vul de afstand zelf in.";
+    }).then(function () {
+      calc.bezig = false;
+      render();
+    });
+  }
+  /* alleen het prijsvak en de status verversen, zodat typen niet onderbroken wordt */
+  function calcVerversUit() {
+    var uit = document.getElementById("calc-uit");
+    if (uit) uit.innerHTML = calcUitHtml();
+    var st = document.getElementById("calc-status");
+    if (st) st.innerHTML = calcStatusHtml();
+  }
+
+  /* ---------- tarieven opslaan ---------- */
+
+  function tarLees() {
+    if (!tarDraft) tarDraft = tarieven();
+    return tarDraft;
+  }
+  function tarOpslaan() {
+    var t = tarLees();
+    var w = {};
+    ["instap", "perKm", "wachtPerMin", "minimum", "nachtPct", "weekendPct", "busVanaf", "busToeslag", "bagageGratis", "bagagePerStuk", "retourKortingPct", "afronden", "btw"].forEach(function (k) { w[k] = num(t[k]); });
+    w.nachtVan = t.nachtVan || "22:00";
+    w.nachtTot = t.nachtTot || "06:00";
+    w.vast = (t.vast || []).filter(function (v) { return String(v.naam || "").trim() && num(v.prijs) > 0; }).map(function (v) { return { naam: String(v.naam).trim(), prijs: r2(num(v.prijs)) }; });
+    if (w.btw < 0 || w.btw >= 100) { flashNotice("Het BTW-percentage moet tussen 0 en 100 liggen."); return; }
+    bewaarTarieven(w, true);
+    tarDraft = null;
+    if (calc.vast !== "" && !w.vast[Number(calc.vast)]) calc.vast = "";
+    render();
+    flashNotice("Tarieven opgeslagen.");
+  }
+
+  /* ---------- knoppen ---------- */
+
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest && ev.target.closest("[data-act]");
+    if (!btn || view.tab !== "taxi") return;
+    var act = btn.getAttribute("data-act");
+
+    if (act === "taxisub") { view.taxiSub = btn.getAttribute("data-sub"); view.openDienst = null; render(); return; }
+    if (act === "per-mode") {
+      var mode = btn.getAttribute("data-mode");
+      if (mode === "eigen" && view.per.mode !== "eigen" && view.per.mode !== "alles" && !view.per.van && !view.per.tot) {
+        var bb = perBereik();
+        view.per.van = bb.van; view.per.tot = bb.tot;
+      }
+      view.per.mode = mode;
+      if (mode !== "alles" && mode !== "eigen") perInit();
+      view.ritMax = 150;
+      render();
+      return;
+    }
+    if (act === "per-prev") { perShift(-1); view.ritMax = 150; render(); return; }
+    if (act === "per-next") { perShift(1); view.ritMax = 150; render(); return; }
+    if (act === "per-nu") { view.per.anchor = todayISO().slice(0, 7) + "-01"; render(); return; }
+    if (act === "goto-maand") {
+      view.per.mode = "maand"; view.per.anchor = btn.getAttribute("data-month") + "-01";
+      render(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
+    }
+    if (act === "bw") { view.bw = btn.getAttribute("data-bw"); view.ritMax = 150; render(); return; }
+    if (act === "bronf") { view.bronF = btn.getAttribute("data-bron"); view.ritMax = 150; render(); return; }
+    if (act === "rit-meer") { view.ritMax = (view.ritMax || 150) + 150; render(); return; }
+    if (act === "open-dienst") {
+      var k = btn.getAttribute("data-key");
+      view.openDienst = view.openDienst === k ? null : k;
+      render(); return;
+    }
+    if (act === "export") { exportActie(btn.getAttribute("data-wat"), btn.getAttribute("data-fmt")); return; }
+    if (act === "aang-q") { view.aang.q = Number(btn.getAttribute("data-q")); render(); return; }
+    if (act === "kies-platform") { var pf = document.getElementById("p-file"); if (pf) pf.click(); return; }
+    if (act === "kies-ritpdf") { var qf = document.getElementById("q-file"); if (qf) qf.click(); return; }
+    if (act === "imp-annuleer") { imp = null; render(); return; }
+    if (act === "imp-opslaan") { importOpslaan(); return; }
+    if (act === "koppel-alles") { koppelAlles(); return; }
+
+    if (act === "calc-zoek") { calcZoek(); return; }
+    if (act === "calc-kopieer") {
+      var res = calcBereken();
+      if (res.fout) return;
+      var tekst = calcTekst(res);
+      var klaar = function () { flashNotice("Tekst gekopieerd."); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tekst).then(klaar, function () { copyFallback(tekst); });
+      else copyFallback(tekst);
+      return;
+    }
+    if (act === "calc-tar-toggle") {
+      ev.preventDefault();
+      view.calcTarOpen = !view.calcTarOpen;
+      var det = btn.closest("details");
+      if (det) det.open = view.calcTarOpen;
+      return;
+    }
+    if (act === "vast-erbij") { var t1 = tarLees(); t1.vast = (t1.vast || []).concat([{ naam: "", prijs: "" }]); view.calcTarOpen = true; render(); return; }
+    if (act === "vast-weg") {
+      var t2 = tarLees(); var i = Number(btn.getAttribute("data-i"));
+      t2.vast = (t2.vast || []).filter(function (x, n) { return n !== i; });
+      view.calcTarOpen = true; render(); return;
+    }
+    if (act === "tar-opslaan") { tarOpslaan(); return; }
+  });
+
+  /* ---------- velden ---------- */
+
+  document.addEventListener("input", function (ev) {
+    var el = ev.target;
+    if (!el || !el.getAttribute || view.tab !== "taxi") return;
+    var c = el.getAttribute("data-calc");
+    if (c) {
+      calc[c] = el.type === "checkbox" ? el.checked : el.value;
+      if (c === "kmHand" && String(el.value).trim() !== "") calc.status = "";
+      if (c === "van" || c === "naar" || c === "via") { calc.geo = null; calc.status = ""; }
+      calcVerversUit();
+      return;
+    }
+    var tr = el.getAttribute("data-tar");
+    if (tr) { var t = tarLees(); t[tr] = el.type === "number" ? el.value : el.value; return; }
+    var v = el.getAttribute("data-vast");
+    if (v) {
+      var t3 = tarLees(); var i = Number(el.getAttribute("data-i"));
+      if (t3.vast[i]) t3.vast[i][v] = el.value;
+    }
+  });
+
+  document.addEventListener("change", function (ev) {
+    var el = ev.target;
+    if (!el || !el.getAttribute) return;
+
+    if (el.id === "p-file" && el.files && el.files.length) {
+      leesPlatformBestand(el.files[0]).catch(function () { flashNotice("Dit bestand kon niet worden gelezen. Probeer een csv- of Excel-bestand."); });
+      el.value = ""; return;
+    }
+    if (el.id === "q-file" && el.files && el.files.length) {
+      leesRitPdfs(el.files); el.value = ""; return;
+    }
+    if (view.tab !== "taxi") return;
+
+    var c = el.getAttribute("data-calc");
+    if (c) {
+      calc[c] = el.type === "checkbox" ? el.checked : el.value;
+      calcVerversUit();
+      return;
+    }
+    var tr = el.getAttribute("data-tar");
+    if (tr) { var t = tarLees(); t[tr] = el.value; return; }
+
+    var p = el.getAttribute("data-per");
+    if (p) {
+      view.per[p] = el.value;
+      if (view.per.van && view.per.tot && view.per.van > view.per.tot) { var w = view.per.van; view.per.van = view.per.tot; view.per.tot = w; }
+      render(); return;
+    }
+    var ag = el.getAttribute("data-aang");
+    if (ag === "jaar") { view.aang.jaar = Number(el.value); render(); return; }
+    if (ag === "btw") {
+      var n = num(el.value);
+      if (n < 0 || n >= 100) { flashNotice("Het BTW-percentage moet tussen 0 en 100 liggen."); render(); return; }
+      var w2 = ruweTarieven();
+      Object.keys(TARIEF_STANDAARD).forEach(function (k) { if (k !== "vast" && (w2[k] === undefined || w2[k] === null)) w2[k] = TARIEF_STANDAARD[k]; });
+      w2.vast = (tarieven().vast || []).slice();
+      w2.btw = n;
+      bewaarTarieven(w2, false);
+      render(); return;
+    }
+
+    var im = el.getAttribute("data-imp");
+    if (im && imp) {
+      if (im === "bron") { imp.bron = el.value; }
+      else if (im === "rondaf") { imp.rondaf = el.checked; }
+      else if (im === "koppel") { imp.koppel = el.checked; }
+      else if (im === "map") {
+        imp.map[el.getAttribute("data-veld")] = Number(el.value);
+        if (imp.type === "platform") { impMapRows(); render(); return; }
+      }
+      imp.rows = impRijen();
+      render();
+    }
+  });
+
+  /* ---------- bestanden slepen ---------- */
+
+  function actieveZone(ev) {
+    var z = ev.target && ev.target.closest ? ev.target.closest("[data-zone]") : null;
+    if (z) return z;
+    return document.getElementById("ritzone") || document.getElementById("dropzone") || null;
+  }
+
   ["dragenter", "dragover"].forEach(function (n) {
     document.addEventListener(n, function (ev) {
-      var zone = document.getElementById("ritzone") || document.getElementById("dropzone");
+      var zone = actieveZone(ev);
       if (!zone) return;
       ev.preventDefault();
       zone.classList.add("over");
@@ -2127,19 +3893,22 @@
   });
   ["dragleave", "dragend"].forEach(function (n) {
     document.addEventListener(n, function (ev) {
-      var zone = document.getElementById("ritzone") || document.getElementById("dropzone");
+      var zone = actieveZone(ev);
       if (zone && (!ev.relatedTarget || !zone.contains(ev.relatedTarget))) zone.classList.remove("over");
     });
   });
   document.addEventListener("drop", function (ev) {
-    var zone = document.getElementById("ritzone") || document.getElementById("dropzone");
+    var zone = actieveZone(ev);
     if (!zone) return;
     ev.preventDefault();
     zone.classList.remove("over");
-    if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) {
-      if (view.tab === "taxi") verwerkDienstBestanden(ev.dataTransfer.files);
-      else verwerkBestanden(ev.dataTransfer.files);
-    }
+    var files = ev.dataTransfer && ev.dataTransfer.files;
+    if (!files || !files.length) return;
+    var soort = zone.getAttribute("data-zone");
+    if (soort === "platform") leesPlatformBestand(files[0]).catch(function () { flashNotice("Dit bestand kon niet worden gelezen. Probeer een csv- of Excel-bestand."); });
+    else if (soort === "pdf") leesRitPdfs(files);
+    else if (view.tab === "taxi") verwerkDienstBestanden(files);
+    else verwerkBestanden(files);
   });
 
   document.addEventListener("change", function (ev) {

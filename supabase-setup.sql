@@ -12,6 +12,8 @@
 --      betaling = een factuur of uitbetaling aan Michel
 --      maand    = het vinkje "maand betaald"
 --      dienst   = een taxidienst uit de Cabman-dienstenrapportage
+--      rit      = een losse rit (Uber, Bolt of uit een rit-pdf)
+--      instelling = tarieven van de prijscalculator
 
 create table if not exists public.psm_administratie (
   id uuid primary key default gen_random_uuid(),
@@ -55,7 +57,10 @@ create table if not exists public.psm_administratie (
   dash_eind numeric,
   km numeric,
   km_beladen numeric,
-  km_onbeladen numeric
+  km_onbeladen numeric,
+
+  -- ritten (Uber/Bolt/pdf) en instellingen (tarieven prijscalculator)
+  data jsonb
 );
 
 -- 2. Sneller zoeken per persoon en per maand -----------------
@@ -94,7 +99,8 @@ alter table public.psm_administratie
   add column if not exists dash_eind numeric,
   add column if not exists km numeric,
   add column if not exists km_beladen numeric,
-  add column if not exists km_onbeladen numeric;
+  add column if not exists km_onbeladen numeric,
+  add column if not exists data jsonb;   -- ritten (Uber/Bolt/pdf) en tarieven van de prijscalculator
 
 -- ============================================================
 --  Controle achteraf
