@@ -412,6 +412,7 @@
 <body>
 
 <div id="app"></div>
+<div id="ritprijs-host" class="wrap" hidden style="padding-top:0"></div>
 
 <script>
 (function () {
@@ -1641,12 +1642,7 @@
 
   /* ---------- tarieven (prijscalculator) ---------- */
 
-  var TARIEF_STANDAARD = {
-    instap: 4.5, perKm: 2.4, wachtPerMin: 0.6, minimum: 12,
-    nachtPct: 20, nachtVan: "22:00", nachtTot: "06:00", weekendPct: 0,
-    busVanaf: 5, busToeslag: 15, bagageGratis: 2, bagagePerStuk: 2.5,
-    retourKortingPct: 0, afronden: 0.5, btw: 9, vast: []
-  };
+  var TARIEF_STANDAARD = { btw: 9 };
   function tariefEntry() {
     return state.entries.filter(function (e) { return e.soort === "instelling" && e.ref === "tarieven"; })[0] || null;
   }
@@ -2176,166 +2172,44 @@
     return h;
   }
 
-  /* ---------- scherm: prijscalculator ---------- */
+  /* ---------- scherm: prijscalculator (de calculator van AE uit het BWF-dashboard) ---------- */
 
-  var calc = { van: "", naar: "", via: "", datum: "", tijd: "", personen: 1, bagage: 0, wacht: 0, retour: false, vast: "", kmHand: "", geo: null, status: "", bezig: false };
-  var tarDraft = null;
-
-  function eur2(v) { return money(v); }
-  function kmTekst(v) { return (Math.round(v * 10) / 10).toLocaleString("nl-NL") + " km"; }
-  function minutenTekst(m) {
-    m = Math.round(m);
-    return m >= 60 ? Math.floor(m / 60) + " u " + pad2(m % 60) + " min" : m + " min";
-  }
-  function inNacht(tijd, t) {
-    if (!tijd) return false;
-    var van = t.nachtVan || "22:00", tot = t.nachtTot || "06:00";
-    return van > tot ? (tijd >= van || tijd < tot) : (tijd >= van && tijd < tot);
-  }
-  function calcBereken() {
-    var t = tarieven();
-    var regels = [];
-    var basis = 0;
-    var vast = calc.vast !== "" && t.vast[Number(calc.vast)] ? t.vast[Number(calc.vast)] : null;
-    var afstand = String(calc.kmHand).trim() !== "" ? num(calc.kmHand) : (calc.geo ? calc.geo.km : null);
-    if (vast) {
-      basis = num(vast.prijs);
-      regels.push(["Vaste ritprijs: " + vast.naam, basis]);
-    } else {
-      if (afstand === null || afstand <= 0) return { fout: "Zoek de afstand op of vul hem zelf in om de prijs te berekenen." };
-      var kmDeel = afstand * num(t.perKm);
-      var wacht = num(calc.wacht) * num(t.wachtPerMin);
-      regels.push(["Instaptarief", num(t.instap)]);
-      regels.push([kmTekst(afstand) + " × " + eur2(t.perKm), kmDeel]);
-      if (wacht) regels.push(["Wachttijd " + num(calc.wacht) + " min × " + eur2(t.wachtPerMin), wacht]);
-      basis = num(t.instap) + kmDeel + wacht;
-      if (basis < num(t.minimum)) { regels.push(["Aanvulling tot minimumtarief", num(t.minimum) - basis]); basis = num(t.minimum); }
-    }
-    var subtotaal = basis;
-    if (num(t.nachtPct) && inNacht(calc.tijd, t)) {
-      var nacht = basis * num(t.nachtPct) / 100;
-      regels.push(["Nachttoeslag " + num(t.nachtPct) + "% (" + t.nachtVan + "–" + t.nachtTot + ")", nacht]); subtotaal += nacht;
-    }
-    if (num(t.weekendPct) && calc.datum) {
-      var dag = new Date(calc.datum + "T12:00:00").getDay();
-      if (dag === 0 || dag === 6) { var we = basis * num(t.weekendPct) / 100; regels.push(["Weekendtoeslag " + num(t.weekendPct) + "%", we]); subtotaal += we; }
-    }
-    if (num(calc.personen) >= num(t.busVanaf) && num(t.busToeslag)) { regels.push(["Grote taxi / bus (vanaf " + num(t.busVanaf) + " personen)", num(t.busToeslag)]); subtotaal += num(t.busToeslag); }
-    var extraBag = Math.max(0, num(calc.bagage) - num(t.bagageGratis));
-    if (extraBag && num(t.bagagePerStuk)) { regels.push([extraBag + " extra " + (extraBag === 1 ? "koffer" : "koffers") + " × " + eur2(t.bagagePerStuk), extraBag * num(t.bagagePerStuk)]); subtotaal += extraBag * num(t.bagagePerStuk); }
-    var totaal = subtotaal;
-    if (calc.retour) {
-      totaal = subtotaal * 2;
-      regels.push(["Retour (heen en terug)", subtotaal]);
-      if (num(t.retourKortingPct)) { var kort = totaal * num(t.retourKortingPct) / 100; regels.push(["Retourkorting " + num(t.retourKortingPct) + "%", -kort]); totaal -= kort; }
-    }
-    var stap = num(t.afronden);
-    var afgerond = stap > 0 ? Math.ceil(totaal / stap - 1e-9) * stap : totaal;
-    if (Math.abs(afgerond - totaal) > 0.004) regels.push(["Afgerond", afgerond - totaal]);
-    afgerond = r2(afgerond);
-    var p = btwPercentage();
-    var btw = r2(afgerond * p / (100 + p));
-    return { regels: regels, totaal: afgerond, btw: btw, excl: r2(afgerond - btw), btwPct: p, afstand: afstand, vast: vast };
-  }
-  function calcTekst(res) {
-    var t = [];
-    t.push("Prijsindicatie taxi — " + TAXI_NAAM);
-    if (calc.van || calc.naar) t.push("Van: " + (calc.geo && calc.geo.vanNaam ? calc.geo.vanNaam : calc.van) + "\nNaar: " + (calc.geo && calc.geo.naarNaam ? calc.geo.naarNaam : calc.naar));
-    if (res.afstand) t.push("Afstand: " + kmTekst(res.afstand) + (calc.geo && calc.geo.min && String(calc.kmHand).trim() === "" ? " (ca. " + minutenTekst(calc.geo.min) + ")" : ""));
-    if (calc.datum || calc.tijd) t.push("Vertrek: " + [calc.datum ? datumKort(calc.datum) : "", calc.tijd].filter(Boolean).join(" ") + " · " + num(calc.personen) + (num(calc.personen) === 1 ? " persoon" : " personen") + (calc.retour ? " · retour" : ""));
-    t.push("Prijs: " + eur2(res.totaal) + " incl. BTW");
-    return t.join("\n");
-  }
-  function calcUitHtml() {
-    var res = calcBereken();
-    if (res.fout) return '<div class="empty" style="padding:20px;"><strong>Nog geen prijs</strong>' + esc(res.fout) + "</div>";
-    var h = '<table class="mini-t"><tbody>';
-    res.regels.forEach(function (r) { h += "<tr><td>" + esc(r[0]) + '</td><td class="ta-r num">' + money(r[1]) + "</td></tr>"; });
-    h += '</tbody></table><div class="calctotal"><span class="l">Totaalprijs</span><span class="v num">' + money(res.totaal) + '</span></div>';
-    h += '<p class="mini">incl. ' + String(res.btwPct).replace(".", ",") + "% BTW (" + money(res.btw) + ") · excl. BTW " + money(res.excl) + "</p>";
-    h += '<div class="exbtns" style="margin-top:12px;"><button type="button" class="btn small" data-act="calc-kopieer">Kopieer tekst</button>';
-    h += '<a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(calcTekst(res)) + '">Stuur via WhatsApp</a></div>';
-    return h;
-  }
-  function calcStatusHtml() {
-    if (calc.bezig) return '<span class="mini">Afstand wordt opgezocht…</span>';
-    if (calc.status) return '<span class="mini' + (calc.geo ? "" : " warn") + '">' + esc(calc.status) + "</span>";
-    return '<span class="mini">Vul van en naar in, of tik de afstand zelf in.</span>';
-  }
-
-  function tarFormHtml() {
-    var t = tarDraft || tarieven();
-    function veld(id, label, waarde, stap, eenheid) {
-      return '<div class="field"><label for="t-' + id + '">' + esc(label) + '</label><input type="number" step="' + (stap || "0.01") + '" inputmode="decimal" id="t-' + id + '" data-tar="' + id + '" value="' + esc(waarde) + '">' + (eenheid ? '<span class="mini">' + esc(eenheid) + "</span>" : "") + "</div>";
-    }
-    var h = '<div class="row4">';
-    h += veld("instap", "Instaptarief", t.instap, "0.01", "euro");
-    h += veld("perKm", "Prijs per kilometer", t.perKm, "0.01", "euro");
-    h += veld("wachtPerMin", "Wachttijd per minuut", t.wachtPerMin, "0.01", "euro");
-    h += veld("minimum", "Minimumtarief", t.minimum, "0.01", "euro");
-    h += "</div>";
-    h += '<div class="row4">';
-    h += veld("nachtPct", "Nachttoeslag", t.nachtPct, "1", "procent");
-    h += '<div class="field"><label for="t-nachtVan">Nacht van</label><input type="time" id="t-nachtVan" data-tar="nachtVan" value="' + esc(t.nachtVan) + '"></div>';
-    h += '<div class="field"><label for="t-nachtTot">Nacht tot</label><input type="time" id="t-nachtTot" data-tar="nachtTot" value="' + esc(t.nachtTot) + '"></div>';
-    h += veld("weekendPct", "Weekendtoeslag", t.weekendPct, "1", "procent (za en zo)");
-    h += "</div>";
-    h += '<div class="row4">';
-    h += veld("busVanaf", "Grote taxi vanaf", t.busVanaf, "1", "personen");
-    h += veld("busToeslag", "Toeslag grote taxi", t.busToeslag, "0.01", "euro");
-    h += veld("bagageGratis", "Koffers gratis", t.bagageGratis, "1", "stuks");
-    h += veld("bagagePerStuk", "Per extra koffer", t.bagagePerStuk, "0.01", "euro");
-    h += "</div>";
-    h += '<div class="row4">';
-    h += veld("retourKortingPct", "Retourkorting", t.retourKortingPct, "1", "procent op heen + terug");
-    h += '<div class="field"><label for="t-afronden">Afronden op</label><select id="t-afronden" data-tar="afronden">';
-    [[0, "niet afronden"], [0.5, "€ 0,50 (omhoog)"], [1, "€ 1 (omhoog)"], [5, "€ 5 (omhoog)"]].forEach(function (o) { h += '<option value="' + o[0] + '"' + (num(t.afronden) === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; });
-    h += "</select></div>";
-    h += veld("btw", "BTW-percentage", t.btw, "0.1", "procent, ook voor de aangifte");
-    h += "</div>";
-    h += '<div class="section-title" style="margin:18px 0 8px;"><h2>Vaste ritprijzen</h2><span class="hint">bijv. Almere → Schiphol; vervangt het km-tarief</span></div>';
-    (t.vast || []).forEach(function (v, i) {
-      h += '<div class="vastrij"><input type="text" data-vast="naam" data-i="' + i + '" value="' + esc(v.naam) + '" placeholder="Naam van de route" aria-label="Naam route ' + (i + 1) + '">';
-      h += '<input type="number" step="0.01" inputmode="decimal" data-vast="prijs" data-i="' + i + '" value="' + esc(v.prijs) + '" placeholder="Prijs" aria-label="Prijs route ' + (i + 1) + '">';
-      h += '<button type="button" class="linkbtn del" data-act="vast-weg" data-i="' + i + '">Verwijderen</button></div>';
-    });
-    h += '<div class="formfoot" style="margin-top:12px;"><button type="button" class="btn ghost small" data-act="vast-erbij">Route toevoegen</button><div class="spacer"></div><button type="button" class="btn" data-act="tar-opslaan">Tarieven opslaan</button></div>';
-    return h;
-  }
+  var RITPRIJS_URL = "https://bwfcheckin.github.io/bwf-incheck/ritprijs.html";
+  var ritprijsFrame = null;
 
   function calcHtml() {
-    var t = tarieven();
-    var h = "";
-    if (!t.bevestigd) {
-      h += '<div class="notice" style="display:block;margin-bottom:14px;"><strong>Startwaarden.</strong> De tarieven hieronder (instap € 4,50, € 2,40 per km enzovoort) zijn voorbeelden, geen echte tarieven van MBThere. Open “Tarieven instellen”, vul je eigen tarieven in en klik op Tarieven opslaan.</div>';
-    }
-    h += '<div class="twocol calcgrid"><div class="card" style="padding:18px;"><div class="section-title" style="margin:0 0 12px;"><h2>Ritprijs berekenen</h2></div>';
-    h += '<div class="field"><label for="c-van">Van</label><input type="text" id="c-van" data-calc="van" value="' + esc(calc.van) + '" placeholder="Adres of plaats, bijv. Schiphol" autocomplete="off"></div>';
-    h += '<div class="field" style="margin-top:10px;"><label for="c-naar">Naar</label><input type="text" id="c-naar" data-calc="naar" value="' + esc(calc.naar) + '" placeholder="Adres of plaats" autocomplete="off"></div>';
-    h += '<div class="field" style="margin-top:10px;"><label for="c-via">Via <span class="opt">optioneel</span></label><input type="text" id="c-via" data-calc="via" value="' + esc(calc.via) + '" placeholder="Tussenstop" autocomplete="off"></div>';
-    h += '<div class="imp" style="margin-top:12px;"><button type="button" class="btn small" data-act="calc-zoek">Afstand opzoeken</button><span id="calc-status">' + calcStatusHtml() + "</span></div>";
-    h += '<div class="row3" style="margin-top:14px;">';
-    h += '<div class="field"><label for="c-km">Afstand zelf invullen (km)</label><input type="number" step="0.1" inputmode="decimal" id="c-km" data-calc="kmHand" value="' + esc(calc.kmHand) + '"></div>';
-    h += '<div class="field"><label for="c-datum">Datum</label><input type="date" id="c-datum" data-calc="datum" value="' + esc(calc.datum) + '"></div>';
-    h += '<div class="field"><label for="c-tijd">Vertrektijd</label><input type="time" id="c-tijd" data-calc="tijd" value="' + esc(calc.tijd) + '"></div>';
-    h += "</div>";
-    h += '<div class="row3" style="margin-top:12px;">';
-    h += '<div class="field"><label for="c-pers">Personen</label><input type="number" min="1" step="1" inputmode="numeric" id="c-pers" data-calc="personen" value="' + esc(calc.personen) + '"></div>';
-    h += '<div class="field"><label for="c-bag">Koffers</label><input type="number" min="0" step="1" inputmode="numeric" id="c-bag" data-calc="bagage" value="' + esc(calc.bagage) + '"></div>';
-    h += '<div class="field"><label for="c-wacht">Wachttijd (min)</label><input type="number" min="0" step="1" inputmode="numeric" id="c-wacht" data-calc="wacht" value="' + esc(calc.wacht) + '"></div>';
-    h += "</div>";
-    h += '<div class="row2" style="margin-top:12px;grid-template-columns:1fr 1fr;">';
-    h += '<div class="field"><label for="c-vast">Vaste ritprijs</label><select id="c-vast" data-calc="vast"><option value="">Geen — reken met kilometers</option>';
-    t.vast.forEach(function (v, i) { h += '<option value="' + i + '"' + (String(calc.vast) === String(i) ? " selected" : "") + ">" + esc(v.naam + " — " + money(v.prijs)) + "</option>"; });
-    h += "</select></div>";
-    h += '<label class="chk" style="align-self:end;padding-bottom:10px;"><input type="checkbox" data-calc="retour"' + (calc.retour ? " checked" : "") + "> Retour (heen en terug)</label>";
-    h += "</div></div>";
-    h += '<div class="card" style="padding:18px;"><div class="section-title" style="margin:0 0 12px;"><h2>Prijs</h2></div><div id="calc-uit">' + calcUitHtml() + "</div>";
-    h += '<p class="mini" style="margin-top:14px;">Afstand en reistijd komen van OpenStreetMap (adres zoeken) en OSRM (route). Rij je een andere route, vul dan de afstand zelf in.</p></div></div>';
-
-    h += '<details class="block"' + (view.calcTarOpen ? " open" : "") + '><summary data-act="calc-tar-toggle">Tarieven instellen</summary><div class="inner" id="tarform">' + tarFormHtml() + "</div></details>";
+    var h = '<div class="card" style="padding:14px 18px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">';
+    h += '<div style="flex:1 1 280px;"><strong>Ritprijs berekenen</strong><p class="mini" style="margin-top:3px;">Dit is dezelfde calculator als op de website en in het BWF-dashboard, met de twee tarieven en de vaste shuttleprijzen. Het tarief kies je als chauffeur: onderaan op "Chauffeur" tikken en je pincode invullen.</p></div>';
+    h += '<a class="btn ghost small" target="_blank" rel="noopener" href="' + RITPRIJS_URL + '#chauffeur">Open in een eigen venster</a></div>';
+    h += '<div id="ritprijs-slot"></div>';
     return h;
   }
+  /* de calculator staat buiten #app, zodat hij niet opnieuw laadt (en ingevulde adressen kwijtraakt) als de pagina ververst */
+  function ritprijsSync() {
+    var host = document.getElementById("ritprijs-host");
+    if (!host) return;
+    var tonen = view.tab === "taxi" && view.taxiSub === "calc";
+    host.hidden = !tonen;
+    if (!tonen) return;
+    if (!ritprijsFrame) {
+      ritprijsFrame = document.createElement("iframe");
+      ritprijsFrame.title = "Ritprijs calculator";
+      ritprijsFrame.src = RITPRIJS_URL + "#chauffeur";
+      ritprijsFrame.setAttribute("loading", "lazy");
+      ritprijsFrame.style.cssText = "width:100%;height:900px;border:1px solid var(--line);border-radius:12px;background:#463d39;";
+      ritprijsFrame.addEventListener("load", ritprijsMeet);
+      host.appendChild(ritprijsFrame);
+    }
+    ritprijsMeet();
+  }
+  function ritprijsMeet() {
+    if (!ritprijsFrame) return;
+    try {
+      var d = ritprijsFrame.contentDocument;
+      if (d && d.documentElement) ritprijsFrame.style.height = Math.max(700, d.documentElement.scrollHeight + 8) + "px";
+    } catch (err) { /* andere herkomst: vaste hoogte houden */ }
+  }
+  setInterval(function () { if (ritprijsFrame && !document.getElementById("ritprijs-host").hidden) ritprijsMeet(); }, 1000);
 
   /* ---------- het taxi-tabblad ---------- */
 
@@ -3055,6 +2929,7 @@
 
     document.getElementById("app").innerHTML = html;
     setSave(localMode ? "local" : view.saveState);
+    ritprijsSync();
   }
 
 
@@ -3644,91 +3519,6 @@
 
   /* bestanden slepen */
 
-  /* ---------- prijscalculator: afstand opzoeken ---------- */
-
-  var geoCache = {};
-  var laatsteGeo = 0;
-  function wacht(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
-  function zoekPlaats(q) {
-    q = String(q || "").trim();
-    if (!q) return Promise.reject(new Error("leeg"));
-    if (geoCache[q]) return Promise.resolve(geoCache[q]);
-    var vertraging = Math.max(0, 1100 - (Date.now() - laatsteGeo));
-    return wacht(vertraging).then(function () {
-      laatsteGeo = Date.now();
-      return fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=nl,be,de&accept-language=nl&q=" + encodeURIComponent(q));
-    }).then(function (r) {
-      if (!r.ok) throw new Error("zoeken mislukt");
-      return r.json();
-    }).then(function (lijst) {
-      if (!lijst || !lijst.length) { var e = new Error("niet gevonden"); e.plaats = q; throw e; }
-      var x = { lat: Number(lijst[0].lat), lon: Number(lijst[0].lon), naam: String(lijst[0].display_name || q).split(",").slice(0, 3).join(",").trim() };
-      geoCache[q] = x;
-      return x;
-    });
-  }
-  function calcZoek() {
-    if (!String(calc.van).trim() || !String(calc.naar).trim()) {
-      calc.status = "Vul bij Van en Naar een adres of plaats in.";
-      calc.geo = null;
-      calcVerversUit();
-      return;
-    }
-    calc.bezig = true; calc.status = ""; calc.geo = null;
-    calcVerversUit();
-    var punten = [calc.van, calc.via, calc.naar].filter(function (x) { return String(x || "").trim(); });
-    var gevonden = [];
-    punten.reduce(function (p, q) {
-      return p.then(function () { return zoekPlaats(q).then(function (x) { gevonden.push(x); }); });
-    }, Promise.resolve()).then(function () {
-      var pad = gevonden.map(function (x) { return x.lon + "," + x.lat; }).join(";");
-      return fetch("https://router.project-osrm.org/route/v1/driving/" + pad + "?overview=false");
-    }).then(function (r) {
-      if (!r.ok) throw new Error("route mislukt");
-      return r.json();
-    }).then(function (j) {
-      if (!j || !j.routes || !j.routes.length) throw new Error("geen route");
-      var rt = j.routes[0];
-      calc.geo = { km: Math.round(rt.distance / 100) / 10, min: Math.round(rt.duration / 60), vanNaam: gevonden[0].naam, naarNaam: gevonden[gevonden.length - 1].naam };
-      calc.kmHand = "";
-      calc.status = "Gevonden: " + kmTekst(calc.geo.km) + ", ongeveer " + minutenTekst(calc.geo.min) + " rijden.";
-    }).catch(function (err) {
-      calc.geo = null;
-      calc.status = err && err.plaats ? "“" + err.plaats + "” is niet gevonden. Probeer een straat of plaats met woonplaats." : "Afstand opzoeken lukt nu niet. Vul de afstand zelf in.";
-    }).then(function () {
-      calc.bezig = false;
-      render();
-    });
-  }
-  /* alleen het prijsvak en de status verversen, zodat typen niet onderbroken wordt */
-  function calcVerversUit() {
-    var uit = document.getElementById("calc-uit");
-    if (uit) uit.innerHTML = calcUitHtml();
-    var st = document.getElementById("calc-status");
-    if (st) st.innerHTML = calcStatusHtml();
-  }
-
-  /* ---------- tarieven opslaan ---------- */
-
-  function tarLees() {
-    if (!tarDraft) tarDraft = tarieven();
-    return tarDraft;
-  }
-  function tarOpslaan() {
-    var t = tarLees();
-    var w = {};
-    ["instap", "perKm", "wachtPerMin", "minimum", "nachtPct", "weekendPct", "busVanaf", "busToeslag", "bagageGratis", "bagagePerStuk", "retourKortingPct", "afronden", "btw"].forEach(function (k) { w[k] = num(t[k]); });
-    w.nachtVan = t.nachtVan || "22:00";
-    w.nachtTot = t.nachtTot || "06:00";
-    w.vast = (t.vast || []).filter(function (v) { return String(v.naam || "").trim() && num(v.prijs) > 0; }).map(function (v) { return { naam: String(v.naam).trim(), prijs: r2(num(v.prijs)) }; });
-    if (w.btw < 0 || w.btw >= 100) { flashNotice("Het BTW-percentage moet tussen 0 en 100 liggen."); return; }
-    bewaarTarieven(w, true);
-    tarDraft = null;
-    if (calc.vast !== "" && !w.vast[Number(calc.vast)]) calc.vast = "";
-    render();
-    flashNotice("Tarieven opgeslagen.");
-  }
-
   /* ---------- knoppen ---------- */
 
   document.addEventListener("click", function (ev) {
@@ -3771,54 +3561,12 @@
     if (act === "imp-annuleer") { imp = null; render(); return; }
     if (act === "imp-opslaan") { importOpslaan(); return; }
     if (act === "koppel-alles") { koppelAlles(); return; }
-
-    if (act === "calc-zoek") { calcZoek(); return; }
-    if (act === "calc-kopieer") {
-      var res = calcBereken();
-      if (res.fout) return;
-      var tekst = calcTekst(res);
-      var klaar = function () { flashNotice("Tekst gekopieerd."); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tekst).then(klaar, function () { copyFallback(tekst); });
-      else copyFallback(tekst);
-      return;
-    }
-    if (act === "calc-tar-toggle") {
-      ev.preventDefault();
-      view.calcTarOpen = !view.calcTarOpen;
-      var det = btn.closest("details");
-      if (det) det.open = view.calcTarOpen;
-      return;
-    }
-    if (act === "vast-erbij") { var t1 = tarLees(); t1.vast = (t1.vast || []).concat([{ naam: "", prijs: "" }]); view.calcTarOpen = true; render(); return; }
-    if (act === "vast-weg") {
-      var t2 = tarLees(); var i = Number(btn.getAttribute("data-i"));
-      t2.vast = (t2.vast || []).filter(function (x, n) { return n !== i; });
-      view.calcTarOpen = true; render(); return;
-    }
-    if (act === "tar-opslaan") { tarOpslaan(); return; }
   });
 
   /* ---------- velden ---------- */
 
-  document.addEventListener("input", function (ev) {
-    var el = ev.target;
-    if (!el || !el.getAttribute || view.tab !== "taxi") return;
-    var c = el.getAttribute("data-calc");
-    if (c) {
-      calc[c] = el.type === "checkbox" ? el.checked : el.value;
-      if (c === "kmHand" && String(el.value).trim() !== "") calc.status = "";
-      if (c === "van" || c === "naar" || c === "via") { calc.geo = null; calc.status = ""; }
-      calcVerversUit();
-      return;
-    }
-    var tr = el.getAttribute("data-tar");
-    if (tr) { var t = tarLees(); t[tr] = el.type === "number" ? el.value : el.value; return; }
-    var v = el.getAttribute("data-vast");
-    if (v) {
-      var t3 = tarLees(); var i = Number(el.getAttribute("data-i"));
-      if (t3.vast[i]) t3.vast[i][v] = el.value;
-    }
-  });
+  /* na een wijziging in een veld pas verversen als de browser klaar is met dat veld (voorkomt een dubbele render bij het verlaten van het veld) */
+  function renderLater() { setTimeout(render, 0); }
 
   document.addEventListener("change", function (ev) {
     var el = ev.target;
@@ -3833,32 +3581,21 @@
     }
     if (view.tab !== "taxi") return;
 
-    var c = el.getAttribute("data-calc");
-    if (c) {
-      calc[c] = el.type === "checkbox" ? el.checked : el.value;
-      calcVerversUit();
-      return;
-    }
-    var tr = el.getAttribute("data-tar");
-    if (tr) { var t = tarLees(); t[tr] = el.value; return; }
-
     var p = el.getAttribute("data-per");
     if (p) {
       view.per[p] = el.value;
       if (view.per.van && view.per.tot && view.per.van > view.per.tot) { var w = view.per.van; view.per.van = view.per.tot; view.per.tot = w; }
-      render(); return;
+      renderLater(); return;
     }
     var ag = el.getAttribute("data-aang");
-    if (ag === "jaar") { view.aang.jaar = Number(el.value); render(); return; }
+    if (ag === "jaar") { view.aang.jaar = Number(el.value); renderLater(); return; }
     if (ag === "btw") {
       var n = num(el.value);
-      if (n < 0 || n >= 100) { flashNotice("Het BTW-percentage moet tussen 0 en 100 liggen."); render(); return; }
+      if (n < 0 || n >= 100) { flashNotice("Het BTW-percentage moet tussen 0 en 100 liggen."); renderLater(); return; }
       var w2 = ruweTarieven();
-      Object.keys(TARIEF_STANDAARD).forEach(function (k) { if (k !== "vast" && (w2[k] === undefined || w2[k] === null)) w2[k] = TARIEF_STANDAARD[k]; });
-      w2.vast = (tarieven().vast || []).slice();
       w2.btw = n;
       bewaarTarieven(w2, false);
-      render(); return;
+      renderLater(); return;
     }
 
     var im = el.getAttribute("data-imp");
@@ -3868,10 +3605,10 @@
       else if (im === "koppel") { imp.koppel = el.checked; }
       else if (im === "map") {
         imp.map[el.getAttribute("data-veld")] = Number(el.value);
-        if (imp.type === "platform") { impMapRows(); render(); return; }
+        if (imp.type === "platform") { impMapRows(); renderLater(); return; }
       }
       imp.rows = impRijen();
-      render();
+      renderLater();
     }
   });
 
